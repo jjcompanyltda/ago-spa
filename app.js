@@ -249,8 +249,8 @@
             if (q.y < -10) { q.y = poeira.height + 10; q.x = Math.random() * poeira.width; }
             const brilho = q.a * (0.55 + 0.45 * Math.sin(q.fase * 2.3));
             const g = pc.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r * 4);
-            g.addColorStop(0, `rgba(244, 196, 132, ${brilho})`);
-            g.addColorStop(1, "rgba(231, 167, 92, 0)");
+            g.addColorStop(0, `rgba(232, 204, 164, ${brilho})`);
+            g.addColorStop(1, "rgba(214, 180, 140, 0)");
             pc.fillStyle = g; pc.beginPath(); pc.arc(q.x, q.y, q.r * 4, 0, 6.283); pc.fill();
           }
         }
@@ -327,6 +327,31 @@
   addEventListener("resize", medirGaleria);
   addEventListener("load", medirGaleria);
   $$("img", trilho || document.createElement("div")).forEach((img) => img.addEventListener("load", medirGaleria, { once: true }));
+
+  /* ── Cardápios: a foto ao lado troca conforme o ritual apontado ─────── */
+  $$(".troca").forEach((bloco) => {
+    const fotos = $$(".tq", bloco);
+    const legenda = $(".troca-legenda", bloco);
+    const itens = $$(".lista-ritual li[data-i]", bloco);
+    let atualTroca = "0";
+    const mostrar = (li) => {
+      const i = li.dataset.i;
+      if (i === atualTroca) return;
+      atualTroca = i;
+      fotos.forEach((f) => f.classList.toggle("ativo", f.dataset.i === i));
+      itens.forEach((x) => x.classList.toggle("ativo", x === li));
+      if (legenda) {
+        const nome = $(".lr-nome", li)?.firstChild?.textContent.trim() || "";
+        legenda.classList.add("trocando");
+        setTimeout(() => { legenda.textContent = nome; legenda.classList.remove("trocando"); }, 220);
+      }
+    };
+    itens.forEach((li) => {
+      li.addEventListener("pointerenter", () => mostrar(li));
+      li.addEventListener("focusin", () => mostrar(li));
+    });
+    if (itens[0]) itens[0].classList.add("ativo");
+  });
 
   /* ── Visita: passos trocam a mídia fixa ─────────────────────────────── */
   const passos = $$(".passo");

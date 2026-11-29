@@ -11,6 +11,7 @@ window.CONFIG = {
       agendar: "Olá! Vim pelo site do Àgò spa & bem viver e gostaria de agendar um horário.",
       valores: "Olá! Vim pelo site do Àgò e gostaria de saber os valores dos rituais.",
       empresas: "Olá! Vim pelo site do Àgò e quero levar o spa para um evento da minha empresa.",
+      cursos: "Olá! Vim pelo site do Àgò e quero saber das próximas turmas dos cursos.",
       ritual: "Olá! Vim pelo site do Àgò e quero agendar: {ritual}.", // {ritual} vira o nome do ritual
     },
   },
