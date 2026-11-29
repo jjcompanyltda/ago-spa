@@ -249,8 +249,8 @@
             if (q.y < -10) { q.y = poeira.height + 10; q.x = Math.random() * poeira.width; }
             const brilho = q.a * (0.55 + 0.45 * Math.sin(q.fase * 2.3));
             const g = pc.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r * 4);
-            g.addColorStop(0, `rgba(232, 204, 164, ${brilho})`);
-            g.addColorStop(1, "rgba(214, 180, 140, 0)");
+            g.addColorStop(0, `rgba(242, 210, 156, ${brilho})`);
+            g.addColorStop(1, "rgba(226, 184, 119, 0)");
             pc.fillStyle = g; pc.beginPath(); pc.arc(q.x, q.y, q.r * 4, 0, 6.283); pc.fill();
           }
         }
@@ -351,7 +351,31 @@
       li.addEventListener("focusin", () => mostrar(li));
     });
     if (itens[0]) itens[0].classList.add("ativo");
+    // no celular a foto grande some: cada ritual ganha a sua miniatura
+    itens.forEach((li) => {
+      const foto = fotos.find((f) => f.dataset.i === li.dataset.i);
+      const a = $("a", li);
+      if (!foto || !a) return;
+      const mini = document.createElement("img");
+      mini.className = "lr-mini"; mini.src = foto.getAttribute("src"); mini.alt = ""; mini.loading = "lazy";
+      if (foto.style.objectPosition) mini.style.objectPosition = foto.style.objectPosition;
+      a.prepend(mini);
+    });
   });
+
+  /* ── Faixas de fotos: correm na horizontal conforme a rolagem ─────────── */
+  const trilhos = reduzir ? [] : $$(".fita-trilho");
+  const moverFitas = () => {
+    for (const t of trilhos) {
+      const caixa = t.parentElement;
+      const r = caixa.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > innerHeight + 50) continue;
+      const p = limitar((innerHeight - r.top) / (innerHeight + r.height));
+      const sobra = Math.max(0, t.scrollWidth - caixa.clientWidth);
+      const x = t.dataset.dir === "-1" ? -sobra * (1 - p) : -sobra * p;
+      t.style.translate = x.toFixed(1) + "px 0";
+    }
+  };
 
   /* ── Visita: passos trocam a mídia fixa ─────────────────────────────── */
   const passos = $$(".passo");
@@ -546,6 +570,6 @@
   const aoRolar = () => { topo.classList.toggle("rolou", scrollY > 30); };
   addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
-  const laco = () => { atualizarCine(); moverGaleria(); moverParalaxe(); requestAnimationFrame(laco); };
+  const laco = () => { atualizarCine(); moverGaleria(); moverParalaxe(); moverFitas(); requestAnimationFrame(laco); };
   requestAnimationFrame(laco);
 })();

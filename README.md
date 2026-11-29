@@ -4,7 +4,7 @@ Site cinematográfico estático (HTML, CSS e JS, sem build) do **Àgò spa & bem
 
 **Conceito:** *Àgò, com licença, você pode entrar.* Em iorubá, *àgò* é o pedido de licença para entrar num espaço. O site é a travessia da rua até a sala silenciosa.
 
-**Paleta:** roxo berinjela (`#4A3457`, da logo) e caramelo claro (`#D7C5B1` da logo, `#D6B48C` nos botões e brilhos), com fundos berinjela profundo (`#2A1C33`), creme (`#F7F1EA`) e caramelo (`#D7C5B1`). As variáveis ficam no topo do `estilo.css`.
+**Paleta:** roxo berinjela (`#4A3457`, da logo) e caramelo claro amarelado (`#E2B877` nos botões e brilhos), com fundos berinjela profundo (`#2A1C33`), creme (`#FAF0E0`) e caramelo (`#EDCC98`). As variáveis ficam no topo do `estilo.css`.
 
 ## O que tem
 
@@ -18,6 +18,7 @@ Site cinematográfico estático (HTML, CSS e JS, sem build) do **Àgò spa & bem
 | Ayurveda | Mesmo formato editorial de Massagens, com os rituais ayurvédicos. |
 | Corporativo | Fotos dos eventos, frase-manifesto entre as fotos e os 3 passos do atendimento. |
 | Cursos | Fotos das turmas e botão para perguntar as próximas datas no WhatsApp. |
+| Faixas de fotos | Em Massagens, Corporativo e Cursos, uma faixa de fotos corre na horizontal conforme a rolagem (`.fita`). No celular, cada ritual do cardápio ganha a miniatura da sua foto. |
 | O espaço | Galeria horizontal que corre com a rolagem. |
 | Sua visita | Os 4 passos da visita trocam a foto ou o vídeo fixo ao lado. |
 | Extras | Respiração guiada (4 · 4 · 6), som ambiente por Web Audio (desligado por padrão), cursor com halo âmbar, cards com tilt 3D, grão de filme, WhatsApp flutuante com menu. |
