@@ -28,9 +28,9 @@ function iniciar() {
   camera.position.set(0, 0.2, 11);
 
   /* Cores */
-  const BERINJELA = new THREE.Color("#4A3457");
-  const LILAS = new THREE.Color("#E2B877");
-  const AMBAR = new THREE.Color("#E2B877");
+  const BERINJELA = new THREE.Color("#d7c5b1");
+  const LILAS = new THREE.Color("#d7c5b1");
+  const AMBAR = new THREE.Color("#d7c5b1");
 
   /* Grupo do símbolo (mesmas proporções da logo) */
   const simbolo = new THREE.Group();
@@ -62,7 +62,7 @@ function iniciar() {
   const pendulo = new THREE.Group();
   pendulo.position.y = TOPO;
   simbolo.add(pendulo);
-  const fio = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, FIO - RE, 8), new THREE.MeshStandardMaterial({ color: "#f2dcb8", emissive: "#e2b877", emissiveIntensity: 0.5, roughness: 0.4 }));
+  const fio = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, FIO - RE, 8), new THREE.MeshStandardMaterial({ color: "#F3EEE8", emissive: "#d7c5b1", emissiveIntensity: 0.5, roughness: 0.4 }));
   fio.position.y = -(FIO - RE) / 2;
   pendulo.add(fio);
   const matEsfera = new THREE.MeshPhysicalMaterial({
@@ -110,14 +110,14 @@ function iniciar() {
   simbolo.add(luzChama);
 
   /* Luzes de ambiente: lilás suave, contraluz e preenchimento */
-  cena.add(new THREE.HemisphereLight("#efd8b2", "#2A1C33", 0.5));
-  const chave = new THREE.DirectionalLight("#f6e6c9", 1.1); chave.position.set(-4, 3, 5); cena.add(chave);
+  cena.add(new THREE.HemisphereLight("#F3EEE8", "#49325a", 0.5));
+  const chave = new THREE.DirectionalLight("#FFFFFF", 1.1); chave.position.set(-4, 3, 5); cena.add(chave);
   const contra = new THREE.DirectionalLight(LILAS, 2.4); contra.position.set(3, 1, -4); cena.add(contra);
-  const baixo = new THREE.PointLight("#E2B877", 2.2, 8, 1.5); baixo.position.set(-1.6, -3, 2.4); simbolo.add(baixo);
+  const baixo = new THREE.PointLight("#d7c5b1", 2.2, 8, 1.5); baixo.position.set(-1.6, -3, 2.4); simbolo.add(baixo);
 
   /* Fumaça de incenso: sprites subindo da chama */
   const fumaca = [];
-  const matFumaca = new THREE.SpriteMaterial({ map: texturaBrilho, color: "#f2dcb8", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const matFumaca = new THREE.SpriteMaterial({ map: texturaBrilho, color: "#F3EEE8", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
   for (let i = 0; i < 26; i++) {
     const sp = new THREE.Sprite(matFumaca.clone());
     sp.userData = { vida: Math.random(), vel: 0.05 + Math.random() * 0.05, fase: Math.random() * 6.28, lado: (Math.random() - 0.5) * 0.4 };
@@ -135,7 +135,7 @@ function iniciar() {
   }
   const geoPo = new THREE.BufferGeometry();
   geoPo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const poeira = new THREE.Points(geoPo, new THREE.PointsMaterial({ size: 0.05, map: texturaBrilho, color: "#f2d199", transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+  const poeira = new THREE.Points(geoPo, new THREE.PointsMaterial({ size: 0.05, map: texturaBrilho, color: "#F3EEE8", transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
   cena.add(poeira);
 
   /* Layout: desktop à direita do texto; celular atrás do texto, menor */

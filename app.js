@@ -19,7 +19,6 @@
   const linkWa = (texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
   $$("[data-wa]").forEach((a) => { a.href = linkWa(msgs[a.dataset.wa] || msgs.agendar || ""); });
   $$("[data-ritual]").forEach((a) => { a.href = linkWa((msgs.ritual || "Quero agendar: {ritual}").replace("{ritual}", a.dataset.ritual)); });
-  if (C.mostrarPrecos) doc.classList.add("com-precos");
   $$("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   /* ── Intro "pedir licença" ───────────────────────────────────────────── */
@@ -249,8 +248,8 @@
             if (q.y < -10) { q.y = poeira.height + 10; q.x = Math.random() * poeira.width; }
             const brilho = q.a * (0.55 + 0.45 * Math.sin(q.fase * 2.3));
             const g = pc.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r * 4);
-            g.addColorStop(0, `rgba(242, 210, 156, ${brilho})`);
-            g.addColorStop(1, "rgba(226, 184, 119, 0)");
+            g.addColorStop(0, `rgba(243, 238, 232, ${brilho})`);
+            g.addColorStop(1, "rgba(215, 197, 177, 0)");
             pc.fillStyle = g; pc.beginPath(); pc.arc(q.x, q.y, q.r * 4, 0, 6.283); pc.fill();
           }
         }

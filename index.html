@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Àgò spa &amp; bem viver · Massagem e bem-estar no São Bento, BH</title>
   <meta name="description" content="Massagens, Day Spa, ayurveda, cuidado corporativo e cursos com a terapeuta Michele Carneiro, no São Bento, em Belo Horizonte. Agende pelo WhatsApp (31) 99800-0434.">
-  <meta name="theme-color" content="#2A1C33">
+  <meta name="theme-color" content="#49325a">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Àgò spa &amp; bem viver · com licença, pode entrar">
   <meta property="og:description" content="Massagem, ayurveda e escalda-pés com a terapeuta Michele Carneiro, no São Bento, em Belo Horizonte.">
   <meta property="og:image" content="assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Figtree:wght@300;400;500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/open-sauce-one-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)">
   <link rel="stylesheet" href="estilo.css">
@@ -49,18 +51,20 @@
 <!-- ═══ Intro: pedir licença ═══════════════════════════════════════════ -->
 <div class="intro" aria-hidden="true">
   <div class="intro-centro">
-    <svg class="intro-simbolo" viewBox="0 0 160 186" fill="none">
-      <circle class="i-traco i-anel" cx="80" cy="101" r="71" pathLength="1"/>
-      <path class="i-traco i-petala" d="M80 31C70 46 44 56 38 82C34 100 38 112 48 121" pathLength="1"/>
-      <path class="i-traco i-petala i-petala--dir" d="M80 31C90 46 116 56 122 82C126 100 122 112 112 121" pathLength="1"/>
-      <path class="i-traco i-fio" d="M80 31V91" pathLength="1"/>
-      <path class="i-chama" d="M80 8C83 13 87 18 87 24A7 7 0 0 1 73 24C73 18 77 13 80 8Z"/>
-      <g class="i-esfera">
-        <circle cx="80" cy="135" r="45"/>
-        <ellipse class="i-brilho" cx="62" cy="116" rx="4.5" ry="7.5" transform="rotate(35 62 116)"/>
-      </g>
-    </svg>
-    <p class="intro-nome"><span>À</span><span>g</span><span>ò</span></p>
+    <div class="intro-marca">
+      <span class="intro-logo"></span>
+      <svg class="intro-simbolo" viewBox="0 0 160 186" fill="none">
+        <circle class="i-traco i-anel" cx="80" cy="101" r="71" pathLength="1"/>
+        <path class="i-traco i-petala" d="M80 31C70 46 44 56 38 82C34 100 38 112 48 121" pathLength="1"/>
+        <path class="i-traco i-petala i-petala--dir" d="M80 31C90 46 116 56 122 82C126 100 122 112 112 121" pathLength="1"/>
+        <path class="i-traco i-fio" d="M80 31V91" pathLength="1"/>
+        <path class="i-chama" d="M80 8C83 13 87 18 87 24A7 7 0 0 1 73 24C73 18 77 13 80 8Z"/>
+        <g class="i-esfera">
+          <circle cx="80" cy="135" r="45"/>
+          <ellipse class="i-brilho" cx="62" cy="116" rx="4.5" ry="7.5" transform="rotate(35 62 116)"/>
+        </g>
+      </svg>
+    </div>
     <p class="intro-licenca">com licença</p>
   </div>
   <button class="intro-pular" type="button">entrar</button>
@@ -69,8 +73,7 @@
 <!-- ═══ Topo ════════════════════════════════════════════════════════════ -->
 <header class="topo">
   <a href="#inicio" class="marca" aria-label="Àgò spa &amp; bem viver, voltar ao início">
-    <span class="marca-simbolo" aria-hidden="true"></span>
-    <span class="marca-nome" aria-hidden="true"></span>
+    <span class="marca-logo" aria-hidden="true"></span>
   </a>
   <nav class="menu" aria-label="Seções">
     <a href="#sobre">Sobre</a>
@@ -111,8 +114,10 @@
 
   <!-- ═══ Hero 3D ═══════════════════════════════════════════════════════ -->
   <section id="inicio" class="hero" data-tema="noite">
+    <span class="ilustra ilustra--dir" aria-hidden="true"></span>
+    <span class="ilustra ilustra--esq" aria-hidden="true"></span>
     <canvas class="hero-3d" aria-hidden="true"></canvas>
-    <svg class="hero-reserva" viewBox="0 0 160 186" aria-hidden="true"><use href="#simbolo"/></svg>
+    <span class="hero-reserva" aria-hidden="true"></span>
     <div class="hero-conteudo">
       <div class="painel painel--vidro hero-painel">
         <span class="rotulo">spa &amp; bem viver · São Bento, BH</span>
@@ -168,6 +173,7 @@
 
   <!-- ═══ 01 · Sobre / Àgò ═══════════════════════════════════════════════ -->
   <section id="sobre" class="secao sobre" data-tema="claro">
+    <span class="ilustra ilustra--dir" aria-hidden="true"></span>
     <div class="grade grade--sobre">
       <figure class="midia midia--arco sobre-foto revelar-pai">
         <div class="mascara"><img class="arte" src="assets/img/michele-perfil.webp" alt="Michele Carneiro, terapeuta do Àgò, de turbante estampado e blazer claro" width="1086" height="1448" loading="lazy" data-parallax="0.06"></div>
@@ -176,8 +182,9 @@
       <div class="painel sobre-texto">
         <span class="rotulo"><b>01</b> Àgò</span>
         <h2 class="linhas">Um pedido de <em>licença</em>.</h2>
-        <p class="lead">Em iorubá, <i>àgò</i> é a palavra que se diz antes de entrar num espaço. Um gesto de respeito com o lugar, com quem chega e com o tempo de cada corpo.</p>
+        <p class="lead">Em yorùbá, <i>àgò</i> é o pedido de licença para entrar num espaço. Um gesto de respeito com o lugar, com quem chega e com o tempo de cada corpo.</p>
         <p>No Àgò esse respeito vira cuidado: salas em penumbra, cheiro bom no ar, madeira e plantas, e o toque atento da terapeuta Michele Carneiro, que une massagem, ayurveda e yoga.</p>
+        <p>A esfera da nossa marca é uma jabuticaba, fruto sagrado e brasileiro que nasce direto do tronco, lembrando que o verdadeiro desenvolvimento vem de dentro. O arco acima dela é um portal aberto: a passagem para esse cuidado.</p>
         <blockquote class="citacao-curta">
           <p>“Cuidar é o primeiro ato de amor, segundo o Ayurveda.”</p>
         </blockquote>
@@ -194,14 +201,14 @@
   </section>
 
   <!-- ═══ 02 · Massagens ═════════════════════════════════════════════════ -->
-  <section id="massagens" class="secao massagens" data-tema="caramelo">
+  <section id="massagens" class="secao massagens" data-tema="creme">
     <div class="ed ed--massagens">
       <span class="rotulo ed-rotulo"><b>02</b> Massagens</span>
       <h2 class="ed-titulo revelar-pai" aria-label="Mãos que escutam.">
         <span class="ed-linha" aria-hidden="true"><span>Mãos que</span></span>
         <span class="ed-linha ed-linha--fim" aria-hidden="true"><span><em>escutam.</em></span></span>
       </h2>
-      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 37%; --y: 22%; --w: 23%; --ar: 3 / 4.3" data-parallax="0.05">
+      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 27%; --y: 23%; --w: 22%; --ar: 3 / 4.3" data-parallax="0.05">
         <div class="mascara"><img class="arte" src="assets/img/massagem-perna.webp" alt="Mãos da terapeuta massageando a perna de uma cliente na maca, em luz lilás" width="1066" height="1600" loading="lazy"></div>
       </figure>
       <figure class="ed-foto ed-foto--pilula midia revelar-pai" style="--x: 71%; --y: 0%; --w: 27%; --ar: 4 / 3" data-parallax="-0.035">
@@ -248,14 +255,14 @@
       <div class="painel cardapio">
         <h3>Cardápio de <em>massagens</em></h3>
         <ul class="lista-ritual">
-          <li data-i="0"><a data-ritual="Massagem Face Flow" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Face Flow<small>ombros, pescoço, tronco e cabeça</small></span><span class="lr-tempo">30 min</span><span class="preco" data-preco="170"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="1"><a data-ritual="Massagem relaxante" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Relaxante</span><span class="lr-tempo">50 min</span><span class="preco" data-preco="190"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="2"><a data-ritual="Massagem relaxante com pedras quentes" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Relaxante com pedras quentes</span><span class="lr-tempo">1 h</span><span class="preco" data-preco="250"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="3"><a data-ritual="Massagem com ventosas" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Com ventosas</span><span class="lr-tempo">1 h</span><span class="preco" data-preco="270"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="4"><a data-ritual="Massagem com reiki" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Com reiki</span><span class="lr-tempo">1 h</span><span class="preco" data-preco="225"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="5"><a data-ritual="Thai massage" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Thai massage</span><span class="lr-tempo">1 h</span><span class="preco" data-preco="270"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="6"><a data-ritual="Massagem a dois (relaxante)" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">A dois<small>relaxante, cada um na sua maca</small></span><span class="lr-tempo">1 h</span><span class="preco" data-preco="374"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="7"><a data-ritual="Massagem terapêutica" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Terapêutica</span><span class="lr-tempo">2 h</span><span class="preco" data-preco="360"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="0"><a data-ritual="Massagem Face Flow" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Face Flow<small>ombros, pescoço, tronco e cabeça</small></span><span class="lr-tempo">30 min</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="1"><a data-ritual="Massagem relaxante" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Relaxante</span><span class="lr-tempo">50 min</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="2"><a data-ritual="Massagem relaxante com pedras quentes" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Relaxante com pedras quentes</span><span class="lr-tempo">1 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="3"><a data-ritual="Massagem com ventosas" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Com ventosas</span><span class="lr-tempo">1 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="4"><a data-ritual="Massagem com reiki" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Com reiki</span><span class="lr-tempo">1 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="5"><a data-ritual="Thai massage" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Thai massage</span><span class="lr-tempo">1 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="6"><a data-ritual="Massagem a dois (relaxante)" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">A dois<small>relaxante, cada um na sua maca</small></span><span class="lr-tempo">1 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="7"><a data-ritual="Massagem terapêutica" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Terapêutica</span><span class="lr-tempo">2 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
         </ul>
       </div>
     </div>
@@ -320,7 +327,7 @@
         <article class="circuito ativo" role="tabpanel" id="circ-perola" aria-labelledby="aba-perola" data-gema="perola" data-minutos="80">
           <p class="circuito-tipo">Circuito</p>
           <h3>Pérola</h3>
-          <p class="circuito-meta"><span>1h20</span><span class="circuito-preco">R$ 388,00</span></p>
+          <p class="circuito-meta"><span>1h20</span></p>
           <ol class="circuito-passos">
                 <li style="--k:0">Massagem relaxante</li>
                 <li style="--k:1">Escalda-pés</li>
@@ -331,7 +338,7 @@
         <article class="circuito" role="tabpanel" id="circ-jaspe" aria-labelledby="aba-jaspe" data-gema="jaspe" data-minutos="120" hidden>
           <p class="circuito-tipo">Circuito</p>
           <h3>Jaspe</h3>
-          <p class="circuito-meta"><span>2 h</span><span class="circuito-preco">R$ 485,00</span></p>
+          <p class="circuito-meta"><span>2 h</span></p>
           <ol class="circuito-passos">
                 <li style="--k:0">Massagem relaxante</li>
                 <li style="--k:1">Argila facial</li>
@@ -343,7 +350,7 @@
         <article class="circuito" role="tabpanel" id="circ-turmalina" aria-labelledby="aba-turmalina" data-gema="turmalina" data-minutos="240" hidden>
           <p class="circuito-tipo">Circuito</p>
           <h3>Turmalina</h3>
-          <p class="circuito-meta"><span>4 h</span><span class="circuito-preco">R$ 675,00</span></p>
+          <p class="circuito-meta"><span>4 h</span></p>
           <ol class="circuito-passos">
                 <li style="--k:0">Prática de yoga</li>
                 <li style="--k:1">Massagem ayurvédica</li>
@@ -355,7 +362,7 @@
         <article class="circuito" role="tabpanel" id="circ-diamante" aria-labelledby="aba-diamante" data-gema="diamante" data-minutos="240" hidden>
           <p class="circuito-tipo">Circuito</p>
           <h3>Diamante</h3>
-          <p class="circuito-meta"><span>4 h</span><span class="circuito-preco">R$ 675,00</span></p>
+          <p class="circuito-meta"><span>4 h</span></p>
           <ol class="circuito-passos">
                 <li style="--k:0">Massagem relaxante</li>
                 <li style="--k:1">Hidratação e esfoliação corporal</li>
@@ -369,7 +376,7 @@
         <article class="circuito" role="tabpanel" id="circ-topazio" aria-labelledby="aba-topazio" data-gema="topazio" data-minutos="420" hidden>
           <p class="circuito-tipo">Circuito</p>
           <h3>Topázio Imperial</h3>
-          <p class="circuito-meta"><span>7 h</span><span class="circuito-preco">R$ 900,00</span></p>
+          <p class="circuito-meta"><span>7 h</span></p>
           <ol class="circuito-passos">
                 <li style="--k:0">Massagem relaxante</li>
                 <li style="--k:1">Hidratação e esfoliação corporal</li>
@@ -384,7 +391,7 @@
         <article class="circuito" role="tabpanel" id="circ-rubi" aria-labelledby="aba-rubi" data-gema="rubi" data-minutos="120" hidden>
           <p class="circuito-tipo">Circuito</p>
           <h3>Rubi</h3>
-          <p class="circuito-meta"><span>2 h</span> · <span>para duas pessoas</span><span class="circuito-preco">R$ 882,00</span></p>
+          <p class="circuito-meta"><span>2 h</span> · <span>para duas pessoas</span></p>
           <ol class="circuito-passos">
                 <li style="--k:0">Massagem relaxante</li>
                 <li style="--k:1">Escalda-pés com massagem podal</li>
@@ -452,7 +459,7 @@
   </div>
 
   <!-- ═══ 04 · Ayurveda ══════════════════════════════════════════════════ -->
-  <section id="ayurveda" class="secao ayurveda" data-tema="caramelo">
+  <section id="ayurveda" class="secao ayurveda" data-tema="creme">
     <div class="ed ed--ayurveda">
       <span class="rotulo ed-rotulo"><b>04</b> Ayurveda</span>
       <h2 class="ed-titulo revelar-pai" aria-label="A ciência da vida.">
@@ -488,11 +495,11 @@
       <div class="painel cardapio">
         <h3>Rituais <em>ayurvédicos</em></h3>
         <ul class="lista-ritual">
-          <li data-i="0"><a data-ritual="Massagem Abhyanga (ayurvédica)" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Abhyanga<small>massagem ayurvédica com óleo</small></span><span class="lr-tempo">1 h</span><span class="preco" data-preco="252"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="1"><a data-ritual="Garshana (esfoliação ayurvédica)" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Garshana<small>esfoliação ayurvédica</small></span><span class="lr-tempo">1 h</span><span class="preco" data-preco="252"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="2"><a data-ritual="Shirodhara" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Shirodhara<small>fio de óleo morno sobre a testa</small></span><span class="lr-tempo">1 h</span><span class="preco" data-preco="306"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="3"><a data-ritual="Atendimento terapêutico ayurvédico" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Atendimento ayurvédico<small>diagnóstico e orientações sobre prakriti e doshas</small></span><span class="lr-tempo">2 h</span><span class="preco" data-preco="360"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
-          <li data-i="4"><a data-ritual="Tratamento ayurvédico (4 sessões)" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Tratamento ayurvédico<small>4 sessões de 2 h para montar e acompanhar sua rotina</small></span><span class="lr-tempo">4 × 2 h</span><span class="preco" data-preco="1.400"></span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="0"><a data-ritual="Massagem Abhyanga (ayurvédica)" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Abhyanga<small>massagem ayurvédica com óleo</small></span><span class="lr-tempo">1 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="1"><a data-ritual="Garshana (esfoliação ayurvédica)" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Garshana<small>esfoliação ayurvédica</small></span><span class="lr-tempo">1 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="2"><a data-ritual="Shirodhara" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Shirodhara<small>fio de óleo morno sobre a testa</small></span><span class="lr-tempo">1 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="3"><a data-ritual="Atendimento terapêutico ayurvédico" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Atendimento ayurvédico<small>diagnóstico e orientações sobre prakriti e doshas</small></span><span class="lr-tempo">2 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
+          <li data-i="4"><a data-ritual="Tratamento ayurvédico (4 sessões)" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Tratamento ayurvédico<small>4 sessões de 2 h para montar e acompanhar sua rotina</small></span><span class="lr-tempo">4 × 2 h</span><span class="lr-seta" aria-hidden="true"></span></a></li>
         </ul>
       </div>
     </div>
@@ -561,7 +568,7 @@
   </section>
 
   <!-- ═══ 07 · Corporativo ═══════════════════════════════════════════════ -->
-  <section id="corporativo" class="secao empresas" data-tema="berinjela">
+  <section id="corporativo" class="secao empresas" data-tema="petroleo">
     <div class="empresas-grade">
       <figure class="midia midia--arco empresas-foto revelar-pai">
         <div class="mascara"><img class="arte" src="assets/img/corp-lobby.webp" alt="Michele, de turbante e camisa roxa, fazendo massagem nos pés de uma participante num evento corporativo" width="1200" height="1600" loading="lazy" data-parallax="0.05" style="object-position: 50% 30%"></div>
@@ -633,7 +640,7 @@
   </section>
 
   <!-- ═══ 08 · Cursos ════════════════════════════════════════════════════ -->
-  <section id="cursos" class="secao cursos" data-tema="caramelo">
+  <section id="cursos" class="secao cursos" data-tema="creme">
     <div class="ed ed--cursos">
       <span class="rotulo ed-rotulo"><b>08</b> Cursos</span>
       <h2 class="ed-titulo revelar-pai" aria-label="Aprender a cuidar.">
@@ -643,10 +650,10 @@
       <figure class="ed-foto ed-foto--pilula midia revelar-pai" style="--x: 64%; --y: 3%; --w: 33%; --ar: 4 / 3" data-parallax="0.04">
         <div class="mascara"><img class="arte" src="assets/img/curso-turma.webp" alt="Turma de alunos reunida para uma foto com a professora" width="1600" height="1200" loading="lazy"></div>
       </figure>
-      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 37%; --y: 40%; --w: 18%; --ar: 3 / 4.2" data-parallax="-0.05">
+      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 37%; --y: 33%; --w: 17%; --ar: 3 / 4.2" data-parallax="-0.05">
         <div class="mascara"><img class="arte" src="assets/img/curso-aula.webp" alt="Professora de turbante apresentando a aula para a turma sentada" width="1200" height="1600" loading="lazy"></div>
       </figure>
-      <figure class="ed-foto midia midia--circulo revelar-pai" style="--x: 59%; --y: 70%; --w: 13%" data-parallax="0.08">
+      <figure class="ed-foto midia midia--circulo revelar-pai" style="--x: 76%; --y: 44%; --w: 13%" data-parallax="0.08">
         <div class="mascara"><img class="arte" src="assets/img/curso-pratica.webp" alt="Professora demonstrando o escalda-pés numa aluna" width="1200" height="1600" loading="lazy" style="object-position: 50% 62%"></div>
       </figure>
       <div class="ed-texto revelar">
@@ -697,7 +704,8 @@
   </section>
 
   <!-- ═══ 10 · Perguntas frequentes ═════════════════════════════════════ -->
-  <section id="perguntas" class="secao faq" data-tema="caramelo">
+  <section id="perguntas" class="secao faq" data-tema="creme">
+    <span class="ilustra ilustra--esq" aria-hidden="true"></span>
     <div class="grade grade--faq">
       <div class="painel faq-cabecalho">
         <span class="rotulo"><b>10</b> Perguntas</span>
@@ -711,7 +719,7 @@
         <details name="faq"><summary>Quanto tempo dura?</summary><p>De 30 minutos (Face Flow) a 2 horas (massagem terapêutica e atendimento ayurvédico). A maioria dos rituais tem 1 hora, e os circuitos do Day Spa vão de 1h20 a 7 horas. Chegue uns minutos antes, para o escalda-pés começar sem pressa.</p></details>
         <details name="faq"><summary>Posso ir acompanhada?</summary><p>Pode. A massagem a dois é para vir com a mãe, a amiga ou quem você ama, cada um na sua maca, no mesmo silêncio.</p></details>
         <details name="faq"><summary>Quais são os horários?</summary><p>Segunda a sexta, das 9h às 21h. Sábado, das 8h às 17h. Domingo fechado.</p></details>
-        <details name="faq"><summary>E o pagamento?</summary><p>Os valores e as formas de pagamento a gente passa no WhatsApp. Pacotes de 10 sessões têm 10% de desconto.</p></details>
+        <details name="faq"><summary>E o pagamento?</summary><p>Os valores e as formas de pagamento a gente passa no WhatsApp.</p></details>
         <details name="faq"><summary>Vocês atendem empresas?</summary><p>Sim. Levamos quick massage e escalda-pés para eventos e dias de cuidado com a equipe. Chame no WhatsApp e conte o tamanho do time.</p></details>
         <details name="faq"><summary>Como funcionam os cursos?</summary><p>São turmas com teoria em roda e prática com as mãos. As próximas datas, o conteúdo e os valores a gente passa no WhatsApp.</p></details>
       </div>
@@ -720,6 +728,7 @@
 
   <!-- ═══ 11 · Contato ═══════════════════════════════════════════════════ -->
   <section id="contato" class="secao contato" data-tema="noite">
+    <span class="ilustra ilustra--dir" aria-hidden="true"></span>
     <div class="grade grade--contato">
       <div class="painel contato-info">
         <span class="rotulo"><b>11</b> Contato</span>
@@ -743,6 +752,8 @@
 
   <!-- ═══ CTA final ═════════════════════════════════════════════════════ -->
   <section id="final" class="final" data-tema="noite">
+    <span class="ilustra ilustra--dir" aria-hidden="true"></span>
+    <span class="ilustra ilustra--esq" aria-hidden="true"></span>
     <figure class="final-luz" aria-hidden="true"><img class="arte" src="assets/img/buda-luminaria.webp" alt="" width="574" height="1020" loading="lazy"></figure>
     <div class="painel painel--vidro final-painel">
       <h2 class="linhas">Quando quiser, é só pedir <em>licença</em>.</h2>
@@ -752,7 +763,7 @@
 
 </main>
 
-<footer class="rodape" data-tema="noite">
+<footer class="rodape" data-tema="petroleo">
   <div class="rodape-grade">
     <a href="#inicio" class="rodape-marca" aria-label="Àgò spa &amp; bem viver, voltar ao início">
       <span class="rodape-logo" aria-hidden="true"></span>
@@ -795,23 +806,6 @@
 <!-- Símbolos SVG -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <g id="simbolo" fill="none" stroke="currentColor" stroke-linecap="round">
-      <circle cx="80" cy="101" r="71" stroke-width="3"/>
-      <path d="M80 31C70 46 44 56 38 82C34 100 38 112 48 121" stroke-width="3.4"/>
-      <path d="M80 31C90 46 116 56 122 82C126 100 122 112 112 121" stroke-width="3.4"/>
-      <path d="M80 31V91" stroke-width="2.4"/>
-      <path d="M80 6C84 12 89 18 89 25A9 9 0 0 1 71 25C71 18 76 12 80 6Z" fill="currentColor" stroke="none"/>
-      <circle cx="80" cy="135" r="45" fill="currentColor" stroke="none"/>
-    </g>
-    <g id="simbolo-claro" fill="none" stroke="currentColor" stroke-linecap="round">
-      <circle cx="80" cy="101" r="71" stroke-width="1.6"/>
-      <path d="M80 31C70 46 44 56 38 82C34 100 38 112 48 121" stroke-width="2"/>
-      <path d="M80 31C90 46 116 56 122 82C126 100 122 112 112 121" stroke-width="2"/>
-      <path d="M80 31V91" stroke-width="1.1"/>
-      <path d="M80 8C83 13 87 18 87 24A7 7 0 0 1 73 24C73 18 77 13 80 8Z" fill="currentColor" stroke="none"/>
-      <circle cx="80" cy="135" r="45" fill="currentColor" stroke="none"/>
-      <ellipse cx="62" cy="116" rx="4.5" ry="7.5" transform="rotate(35 62 116)" fill="#2A1C33" stroke="none"/>
-    </g>
     <g id="ig" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></g>
   </defs>
 </svg>

@@ -18,8 +18,6 @@ window.CONFIG = {
 
   instagram: "https://www.instagram.com/ago.spa/",
 
-  // Preços do cardápio (data-preco no HTML). false = esconde os valores e o site diz "consulte no WhatsApp".
-  mostrarPrecos: false,
 
   // Abertura "a travessia": frames do vídeo fatiado (valores impressos pelo fatiar_frames.sh)
   frames: {
