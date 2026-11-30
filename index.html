@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/open-sauce-one-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css?v=20261130-4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -114,8 +114,8 @@
 
   <!-- ═══ Hero 3D ═══════════════════════════════════════════════════════ -->
   <section id="inicio" class="hero" data-tema="noite">
-    <span class="ilustra ilustra--dir" aria-hidden="true"></span>
-    <span class="ilustra ilustra--esq" aria-hidden="true"></span>
+    <span class="ilustra ilustra--dir il-dir" data-parallax="0.04" aria-hidden="true"></span>
+    <span class="ilustra ilustra--esq il-esq" data-parallax="0.04" aria-hidden="true"></span>
     <canvas class="hero-3d" aria-hidden="true"></canvas>
     <span class="hero-reserva" aria-hidden="true"></span>
     <div class="hero-conteudo">
@@ -173,7 +173,7 @@
 
   <!-- ═══ 01 · Sobre / Àgò ═══════════════════════════════════════════════ -->
   <section id="sobre" class="secao sobre" data-tema="claro">
-    <span class="ilustra ilustra--dir" aria-hidden="true"></span>
+    <span class="ilustra ilustra--dir il-dir" data-parallax="0.04" aria-hidden="true"></span>
     <div class="grade grade--sobre">
       <figure class="midia midia--arco sobre-foto revelar-pai">
         <div class="mascara"><img class="arte" src="assets/img/michele-perfil.webp" alt="Michele Carneiro, terapeuta do Àgò, de turbante estampado e blazer claro" width="1086" height="1448" loading="lazy" data-parallax="0.06"></div>
@@ -202,24 +202,28 @@
 
   <!-- ═══ 02 · Massagens ═════════════════════════════════════════════════ -->
   <section id="massagens" class="secao massagens" data-tema="creme">
-    <div class="ed ed--massagens">
-      <span class="rotulo ed-rotulo"><b>02</b> Massagens</span>
-      <h2 class="ed-titulo revelar-pai" aria-label="Mãos que escutam.">
-        <span class="ed-linha" aria-hidden="true"><span>Mãos que</span></span>
-        <span class="ed-linha ed-linha--fim" aria-hidden="true"><span><em>escutam.</em></span></span>
-      </h2>
-      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 27%; --y: 23%; --w: 22%; --ar: 3 / 4.3" data-parallax="0.05">
-        <div class="mascara"><img class="arte" src="assets/img/massagem-perna.webp" alt="Mãos da terapeuta massageando a perna de uma cliente na maca, em luz lilás" width="1066" height="1600" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto ed-foto--pilula midia revelar-pai" style="--x: 71%; --y: 0%; --w: 27%; --ar: 4 / 3" data-parallax="-0.035">
-        <div class="mascara"><img class="arte" src="assets/img/massagem-cabeca.webp" alt="Terapeuta apoiando as mãos na cabeça de uma cliente de olhos fechados" width="1600" height="1066" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto midia midia--circulo revelar-pai" style="--x: 3%; --y: 60%; --w: 17%" data-parallax="0.09">
-        <div class="mascara"><img class="arte" src="assets/img/toalha-pe.webp" alt="Pé envolto numa toalha branca depois do escalda-pés" width="1600" height="1066" loading="lazy"></div>
-      </figure>
-      <div class="ed-texto ed-texto--dir revelar">
-        <p class="lead">Óleo morno, sala em penumbra e mãos que escutam antes de apertar. Cada massagem começa pelo que o seu corpo está pedindo.</p>
-        <a class="botao" data-wa="valores" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Consultar valores no WhatsApp</a>
+    <span class="ilustra ilustra--centro il-dir" style="top: 2%" data-parallax="0.05" aria-hidden="true"></span>
+    <div class="ed2 ed2--massagens">
+      <div class="ed2-topo">
+        <div class="ed2-titulo">
+          <span class="rotulo"><b>02</b> Massagens</span>
+          <h2 class="linhas">Mãos que<br><em>escutam.</em></h2>
+        </div>
+        <div class="ed2-texto revelar">
+          <p class="lead">Óleo morno, sala em penumbra e mãos que escutam antes de apertar. Cada massagem começa pelo que o seu corpo está pedindo.</p>
+          <a class="botao" data-wa="valores" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Consultar valores no WhatsApp</a>
+        </div>
+      </div>
+      <div class="ed2-fotos">
+        <figure class="midia midia--arco revelar-pai" data-parallax="0.03">
+          <div class="mascara"><img class="arte" src="assets/img/massagem-perna.webp" alt="Mãos da terapeuta massageando a perna de uma cliente na maca, em luz lilás" width="1066" height="1600" loading="lazy"></div>
+        </figure>
+        <figure class="midia ed2-pilula revelar-pai" data-parallax="-0.02">
+          <div class="mascara"><img class="arte" src="assets/img/massagem-cabeca.webp" alt="Terapeuta apoiando as mãos na cabeça de uma cliente de olhos fechados" width="1600" height="1066" loading="lazy" style="object-position: 60% 50%"></div>
+        </figure>
+        <figure class="midia midia--arco revelar-pai" data-parallax="0.03">
+          <div class="mascara"><img class="arte" src="assets/img/massagem-pes-v.webp" alt="Mãos da terapeuta segurando o pé de uma cliente na maca" width="1066" height="1600" loading="lazy"></div>
+        </figure>
       </div>
     </div>
 
@@ -253,7 +257,7 @@
         <figcaption class="troca-legenda">Face Flow</figcaption>
       </figure>
       <div class="painel cardapio">
-        <h3>Cardápio de <em>massagens</em></h3>
+        <h3>Menu de <em>massagens</em></h3>
         <ul class="lista-ritual">
           <li data-i="0"><a data-ritual="Massagem Face Flow" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Face Flow<small>ombros, pescoço, tronco e cabeça</small></span><span class="lr-tempo">30 min</span><span class="lr-seta" aria-hidden="true"></span></a></li>
           <li data-i="1"><a data-ritual="Massagem relaxante" href="https://wa.me/5531998000434" target="_blank" rel="noopener"><span class="lr-nome">Relaxante</span><span class="lr-tempo">50 min</span><span class="lr-seta" aria-hidden="true"></span></a></li>
@@ -270,6 +274,7 @@
 
   <!-- ═══ 03 · Menu Day Spa ═════════════════════════════════════════════ -->
   <section id="day-spa" class="secao day-spa" data-tema="noite" data-gema="perola">
+    <span class="ilustra ilustra--esq il-esq" style="bottom: 4%" data-parallax="0.04" aria-hidden="true"></span>
     <div class="day-grade">
       <div class="day-lado">
         <div class="painel day-cabecalho">
@@ -460,24 +465,28 @@
 
   <!-- ═══ 04 · Ayurveda ══════════════════════════════════════════════════ -->
   <section id="ayurveda" class="secao ayurveda" data-tema="creme">
-    <div class="ed ed--ayurveda">
-      <span class="rotulo ed-rotulo"><b>04</b> Ayurveda</span>
-      <h2 class="ed-titulo revelar-pai" aria-label="A ciência da vida.">
-        <span class="ed-linha" aria-hidden="true"><span>A ciência</span></span>
-        <span class="ed-linha ed-linha--fim" aria-hidden="true"><span><em>da vida.</em></span></span>
-      </h2>
-      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 61%; --y: 0%; --w: 23%; --ar: 3 / 4.2" data-parallax="0.05">
-        <div class="mascara"><img class="arte" src="assets/img/concha-maos.webp" alt="Mãos da terapeuta segurando uma concha grande, de unhas vermelhas e pulseira dourada" width="1600" height="1066" loading="lazy" style="object-position: 52% 50%"></div>
-      </figure>
-      <figure class="ed-foto ed-foto--pilula midia revelar-pai" style="--x: 12%; --y: 50%; --w: 25%; --ar: 4 / 3" data-parallax="-0.04">
-        <div class="mascara"><img class="arte" src="assets/img/shirodhara-rosto.webp" alt="Cliente de olhos fechados com as mãos da terapeuta apoiadas no rosto" width="1600" height="1066" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto midia midia--circulo revelar-pai" style="--x: 41%; --y: 64%; --w: 15%" data-parallax="0.08">
-        <div class="mascara"><img class="arte" src="assets/img/massagem-braco-v.webp" alt="Mãos com óleo massageando o braço tatuado de um cliente" width="1066" height="1600" loading="lazy"></div>
-      </figure>
-      <div class="ed-texto ed-texto--dir revelar">
-        <p class="lead">Em sânscrito, <i>ayurveda</i> quer dizer ciência da vida. A medicina tradicional indiana olha para a sua constituição antes de tocar o corpo.</p>
-        <p>Óleo, calor e ritmo, no tempo de cada um.</p>
+    <span class="ilustra ilustra--centro il-esq il-espelho" style="top: 24%" data-parallax="0.05" aria-hidden="true"></span>
+    <div class="ed2 ed2--ayurveda">
+      <div class="ed2-topo">
+        <div class="ed2-titulo">
+          <span class="rotulo"><b>04</b> Ayurveda</span>
+          <h2 class="linhas">A ciência<br><em>da vida.</em></h2>
+        </div>
+        <div class="ed2-texto revelar">
+          <p class="lead">Em sânscrito, <i>ayurveda</i> quer dizer ciência da vida. A medicina tradicional indiana olha para a sua constituição antes de tocar o corpo.</p>
+          <p>Óleo, calor e ritmo, no tempo de cada um.</p>
+        </div>
+      </div>
+      <div class="ed2-fotos">
+        <figure class="midia midia--arco revelar-pai" data-parallax="0.03">
+          <div class="mascara"><img class="arte" src="assets/img/concha-maos.webp" alt="Mãos da terapeuta segurando uma concha grande, de unhas vermelhas e pulseira dourada" width="1600" height="1066" loading="lazy" style="object-position: 52% 50%"></div>
+        </figure>
+        <figure class="midia ed2-pilula revelar-pai" data-parallax="-0.02">
+          <div class="mascara"><img class="arte" src="assets/img/shirodhara-rosto.webp" alt="Cliente de olhos fechados com as mãos da terapeuta apoiadas no rosto" width="1600" height="1066" loading="lazy"></div>
+        </figure>
+        <figure class="midia midia--arco revelar-pai" data-parallax="0.03">
+          <div class="mascara"><img class="arte" src="assets/img/massagem-braco-v.webp" alt="Mãos com óleo massageando o braço tatuado de um cliente" width="1066" height="1600" loading="lazy"></div>
+        </figure>
       </div>
     </div>
 
@@ -529,6 +538,7 @@
 
   <!-- ═══ 06 · Como é a sua visita ═══════════════════════════════════════ -->
   <section id="visita" class="secao visita" data-tema="claro">
+    <span class="ilustra ilustra--dir il-dir" style="top: 0" data-parallax="0.04" aria-hidden="true"></span>
     <div class="painel painel--cabecalho">
       <span class="rotulo"><b>06</b> Sua visita</span>
       <h2 class="linhas">Como é a sua <em>visita</em>.</h2>
@@ -569,6 +579,7 @@
 
   <!-- ═══ 07 · Corporativo ═══════════════════════════════════════════════ -->
   <section id="corporativo" class="secao empresas" data-tema="petroleo">
+    <span class="ilustra ilustra--centro il-dir" style="top: 38%" data-parallax="0.05" aria-hidden="true"></span>
     <div class="empresas-grade">
       <figure class="midia midia--arco empresas-foto revelar-pai">
         <div class="mascara"><img class="arte" src="assets/img/corp-lobby.webp" alt="Michele, de turbante e camisa roxa, fazendo massagem nos pés de uma participante num evento corporativo" width="1200" height="1600" loading="lazy" data-parallax="0.05" style="object-position: 50% 30%"></div>
@@ -588,33 +599,25 @@
       </figure>
     </div>
 
-    <div class="ed ed--corp">
-      <p class="ed-frase revelar-pai" aria-label="O escritório também pode desacelerar.">
-        <span class="ed-linha" aria-hidden="true"><span>O escritório também</span></span>
-        <span class="ed-linha ed-linha--fim" aria-hidden="true"><span><em>pode desacelerar.</em></span></span>
-      </p>
-      <figure class="ed-foto ed-foto--pilula midia revelar-pai" style="--x: 0%; --y: 2%; --w: 30%; --ar: 3 / 2" data-parallax="0.04">
-        <div class="mascara"><img class="arte" src="assets/img/corp-michele-pes.webp" alt="Michele massageando os pés de um participante de suéter cinza" width="1280" height="852" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 41%; --y: 64%; --w: 17%; --ar: 3 / 4.2" data-parallax="-0.05">
-        <div class="mascara"><img class="arte" src="assets/img/corp-toalha.webp" alt="Michele secando os pés de uma participante com a toalha" width="1200" height="1600" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto midia midia--circulo revelar-pai" style="--x: 64%; --y: 0%; --w: 15%" data-parallax="0.09">
-        <div class="mascara"><img class="arte" src="assets/img/corp-bacia.webp" alt="Bacia branca com sais e flor sobre tapete rosa, vista de cima" width="1280" height="852" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto midia midia--gota revelar-pai" style="--x: 82%; --y: 12%; --w: 18%; --ar: 3 / 4" data-parallax="0.02">
-        <div class="mascara"><img class="arte" src="assets/img/corp-gratidao.webp" alt="Cartão escrito “Inteligência e gratidão” pendurado entre conchas e filtros dos sonhos" width="1200" height="1600" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto ed-foto--pilula midia revelar-pai" style="--x: 68%; --y: 64%; --w: 28%; --ar: 3 / 2" data-parallax="-0.03">
-        <div class="mascara"><img class="arte" src="assets/img/corp-conversa.webp" alt="Terapeuta conversando com uma participante antes do escalda-pés" width="1280" height="852" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 6%; --y: 62%; --w: 17%; --ar: 3 / 4" data-parallax="0.07">
-        <div class="mascara"><img class="arte" src="assets/img/corp-equipe.webp" alt="Michele atendendo participantes recostadas nas poltronas do evento" width="1200" height="1600" loading="lazy"></div>
-      </figure>
+    <div class="ed2 ed2--corp">
+      <p class="ed2-frase linhas">O escritório também<br><em>pode desacelerar.</em></p>
+      <div class="ed2-fotos">
+        <figure class="midia midia--arco revelar-pai" data-parallax="0.03">
+          <div class="mascara"><img class="arte" src="assets/img/corp-toalha.webp" alt="Michele secando os pés de uma participante com a toalha" width="1200" height="1600" loading="lazy"></div>
+        </figure>
+        <figure class="midia ed2-pilula revelar-pai" data-parallax="-0.02">
+          <div class="mascara"><img class="arte" src="assets/img/corp-michele-pes.webp" alt="Michele massageando os pés de um participante de suéter cinza" width="1280" height="852" loading="lazy"></div>
+        </figure>
+        <figure class="midia midia--arco revelar-pai" data-parallax="0.03">
+          <div class="mascara"><img class="arte" src="assets/img/corp-gratidao.webp" alt="Cartão escrito “Inteligência e gratidão” pendurado entre conchas e filtros dos sonhos" width="1200" height="1600" loading="lazy"></div>
+        </figure>
+      </div>
     </div>
 
     <div class="fita" role="group" aria-label="Fotos dos eventos corporativos">
       <div class="fita-trilho" data-dir="1">
+        <figure class="fita-item f-circulo" style="--ar: 1"><img src="assets/img/corp-bacia.webp" alt="Bacia branca com sais e flor sobre tapete rosa, vista de cima" width="1280" height="852" loading="lazy"></figure>
+        <figure class="fita-item f-arco-baixo" style="--ar: 1200 / 1600"><img src="assets/img/corp-equipe.webp" alt="Michele atendendo participantes recostadas nas poltronas do evento" width="1200" height="1600" loading="lazy"></figure>
         <figure class="fita-item f-arco" style="--ar: 1050 / 1400"><img src="assets/img/corp-michele-pes-2.webp" alt="Michele massageando o pé de uma participante no saguão da empresa" width="1050" height="1400" loading="lazy"></figure>
         <figure class="fita-item f-pilula" style="--ar: 1064 / 708"><img src="assets/img/corp-joia.webp" alt="Participante fazendo sinal de positivo durante a massagem nos pés" width="1064" height="708" loading="lazy"></figure>
         <figure class="fita-item f-gota" style="--ar: 1050 / 1400"><img src="assets/img/corp-oleo-flores.webp" alt="Frasco de óleo e flores na mesa do evento, com o saguão ao fundo" width="1050" height="1400" loading="lazy"></figure>
@@ -641,29 +644,33 @@
 
   <!-- ═══ 08 · Cursos ════════════════════════════════════════════════════ -->
   <section id="cursos" class="secao cursos" data-tema="creme">
-    <div class="ed ed--cursos">
-      <span class="rotulo ed-rotulo"><b>08</b> Cursos</span>
-      <h2 class="ed-titulo revelar-pai" aria-label="Aprender a cuidar.">
-        <span class="ed-linha" aria-hidden="true"><span>Aprender</span></span>
-        <span class="ed-linha ed-linha--fim" aria-hidden="true"><span><em>a cuidar.</em></span></span>
-      </h2>
-      <figure class="ed-foto ed-foto--pilula midia revelar-pai" style="--x: 64%; --y: 3%; --w: 33%; --ar: 4 / 3" data-parallax="0.04">
-        <div class="mascara"><img class="arte" src="assets/img/curso-turma.webp" alt="Turma de alunos reunida para uma foto com a professora" width="1600" height="1200" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto midia midia--arco revelar-pai" style="--x: 37%; --y: 33%; --w: 17%; --ar: 3 / 4.2" data-parallax="-0.05">
-        <div class="mascara"><img class="arte" src="assets/img/curso-aula.webp" alt="Professora de turbante apresentando a aula para a turma sentada" width="1200" height="1600" loading="lazy"></div>
-      </figure>
-      <figure class="ed-foto midia midia--circulo revelar-pai" style="--x: 76%; --y: 44%; --w: 13%" data-parallax="0.08">
-        <div class="mascara"><img class="arte" src="assets/img/curso-pratica.webp" alt="Professora demonstrando o escalda-pés numa aluna" width="1200" height="1600" loading="lazy" style="object-position: 50% 62%"></div>
-      </figure>
-      <div class="ed-texto revelar">
-        <p class="lead">Teoria em roda e prática com as mãos, para quem quer levar o cuidado para a própria vida, para a família ou para o trabalho.</p>
-        <ul class="principios">
-          <li><span>i</span>Conversa em roda, com tempo para perguntas.</li>
-          <li><span>ii</span>Prática com as mãos, acompanhada de perto.</li>
-          <li><span>iii</span>Datas, conteúdo e valores no WhatsApp.</li>
-        </ul>
-        <a class="botao" data-wa="cursos" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero saber das próximas turmas</a>
+    <span class="ilustra ilustra--centro il-dir il-espelho" style="bottom: 6%" data-parallax="0.05" aria-hidden="true"></span>
+    <div class="ed2 ed2--cursos">
+      <div class="ed2-topo">
+        <div class="ed2-titulo">
+          <span class="rotulo"><b>08</b> Cursos</span>
+          <h2 class="linhas">Aprender<br><em>a cuidar.</em></h2>
+        </div>
+        <div class="ed2-texto revelar">
+          <p class="lead">Teoria em roda e prática com as mãos, para quem quer levar o cuidado para a própria vida, para a família ou para o trabalho.</p>
+          <ul class="principios">
+            <li><span>i</span>Conversa em roda, com tempo para perguntas.</li>
+            <li><span>ii</span>Prática com as mãos, acompanhada de perto.</li>
+            <li><span>iii</span>Datas, conteúdo e valores no WhatsApp.</li>
+          </ul>
+          <a class="botao" data-wa="cursos" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero saber das próximas turmas</a>
+        </div>
+      </div>
+      <div class="ed2-fotos">
+        <figure class="midia midia--arco revelar-pai" data-parallax="0.03">
+          <div class="mascara"><img class="arte" src="assets/img/curso-aula.webp" alt="Professora de turbante apresentando a aula para a turma sentada" width="1200" height="1600" loading="lazy"></div>
+        </figure>
+        <figure class="midia ed2-pilula revelar-pai" data-parallax="-0.02">
+          <div class="mascara"><img class="arte" src="assets/img/curso-turma.webp" alt="Turma de alunos reunida para uma foto com a professora" width="1600" height="1200" loading="lazy"></div>
+        </figure>
+        <figure class="midia midia--arco revelar-pai" data-parallax="0.03">
+          <div class="mascara"><img class="arte" src="assets/img/curso-pratica.webp" alt="Professora demonstrando o escalda-pés numa aluna" width="1200" height="1600" loading="lazy" style="object-position: 50% 62%"></div>
+        </figure>
       </div>
     </div>
 
@@ -680,6 +687,7 @@
 
   <!-- ═══ 09 · Depoimentos ══════════════════════════════════════════════ -->
   <section id="depoimentos" class="secao depoimentos" data-tema="claro" aria-roledescription="carrossel" aria-label="Avaliações de clientes">
+    <span class="ilustra ilustra--centro il-esq" style="bottom: -6%" data-parallax="0.04" aria-hidden="true"></span>
     <div class="painel depo-painel">
       <div class="depo-topo">
         <span class="rotulo"><b>09</b> Avaliações</span>
@@ -705,7 +713,7 @@
 
   <!-- ═══ 10 · Perguntas frequentes ═════════════════════════════════════ -->
   <section id="perguntas" class="secao faq" data-tema="creme">
-    <span class="ilustra ilustra--esq" aria-hidden="true"></span>
+    <span class="ilustra ilustra--esq il-esq" data-parallax="0.04" aria-hidden="true"></span>
     <div class="grade grade--faq">
       <div class="painel faq-cabecalho">
         <span class="rotulo"><b>10</b> Perguntas</span>
@@ -728,7 +736,7 @@
 
   <!-- ═══ 11 · Contato ═══════════════════════════════════════════════════ -->
   <section id="contato" class="secao contato" data-tema="noite">
-    <span class="ilustra ilustra--dir" aria-hidden="true"></span>
+    <span class="ilustra ilustra--dir il-dir" data-parallax="0.04" aria-hidden="true"></span>
     <div class="grade grade--contato">
       <div class="painel contato-info">
         <span class="rotulo"><b>11</b> Contato</span>
@@ -752,8 +760,8 @@
 
   <!-- ═══ CTA final ═════════════════════════════════════════════════════ -->
   <section id="final" class="final" data-tema="noite">
-    <span class="ilustra ilustra--dir" aria-hidden="true"></span>
-    <span class="ilustra ilustra--esq" aria-hidden="true"></span>
+    <span class="ilustra ilustra--dir il-dir" data-parallax="0.04" aria-hidden="true"></span>
+    <span class="ilustra ilustra--esq il-esq" data-parallax="0.04" aria-hidden="true"></span>
     <figure class="final-luz" aria-hidden="true"><img class="arte" src="assets/img/buda-luminaria.webp" alt="" width="574" height="1020" loading="lazy"></figure>
     <div class="painel painel--vidro final-painel">
       <h2 class="linhas">Quando quiser, é só pedir <em>licença</em>.</h2>
@@ -810,14 +818,14 @@
   </defs>
 </svg>
 
-<script src="config.js"></script>
+<script src="config.js?v=20261130-4"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<script src="app.js" defer></script>
-<script type="module" src="hero3d.js"></script>
+<script src="app.js?v=20261130-4" defer></script>
+<script type="module" src="hero3d.js?v=20261130-4"></script>
 </body>
 </html>

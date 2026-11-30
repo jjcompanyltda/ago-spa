@@ -412,7 +412,7 @@ html.webgl-ok .hero-reserva { display: none; }
 .revelar-pai.in figcaption { opacity: 1; }
 
 /* Texto revelando por linha */
-.linhas.pronto .l { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.linhas.pronto .l { display: block; overflow: hidden; padding: .2em 0 .1em; margin: -.2em 0 -.1em; }
 .linhas.pronto .l > span { display: block; transform: translateY(108%); transition: transform 1.2s var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
 .linhas.pronto.in .l > span { transform: none; }
 
@@ -784,47 +784,31 @@ html.webgl-ok .hero-reserva { display: none; }
 html[data-tema="claro"] .cursor-halo { mix-blend-mode: multiply; background: radial-gradient(circle, rgb(215 197 177 / .22), transparent 62%); }
 @media (pointer: coarse) { .cursor-halo { display: none; } }
 
-/* ═══ Editorial: título gigante com fotos soltas (Massagens, Ayurveda, Corporativo, Cursos) ═══ */
-.ed { position: relative; height: clamp(720px, 66vw, 1040px); margin-bottom: clamp(70px, 9vw, 140px); }
-.ed-rotulo { position: relative; z-index: 3; }
-.ed-titulo, .ed-frase {
-  position: absolute; inset: 0; margin: 0; z-index: 1; pointer-events: none;
-  font: 300 clamp(64px, 11.4vw, 196px)/.86 var(--fonte-titulo); letter-spacing: -.02em; text-transform: uppercase; color: var(--tx);
+/* ═══ Abertura das seções (Massagens, Ayurveda, Cursos, Corporativo) ═══
+   Organizado: título e texto lado a lado; embaixo, três fotos alinhadas na mesma altura. */
+.ed2 { margin-bottom: clamp(70px, 9vw, 140px); }
+.ed2-topo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 90px); align-items: end; margin-bottom: clamp(44px, 5.5vw, 84px); }
+.ed2-titulo h2 { font-size: clamp(42px, 6.4vw, 108px); line-height: 1.02; margin: 0; }
+.ed2-titulo .rotulo { margin-bottom: 30px; }
+.ed2-texto .lead { margin-bottom: 26px; }
+.ed2-texto .principios { margin: 4px 0 28px; }
+.ed2-fotos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 30px); align-items: end; }
+.ed2-fotos .midia { margin: 0; }
+.ed2-fotos .mascara { height: clamp(280px, 33vw, 500px); }
+.ed2-fotos .midia--arco .mascara { --av: 32%; }
+.ed2-pilula .mascara { border-radius: 999px; height: clamp(230px, 27vw, 410px); }
+.ed2-fotos .midia:nth-child(2) { align-self: center; }
+.ed2-frase { margin: 0 auto clamp(44px, 5.5vw, 84px); text-align: center; color: var(--tx); font: 200 clamp(32px, 4.4vw, 72px)/1.08 var(--fonte-titulo); text-transform: uppercase; letter-spacing: .04em; max-width: 18em; }
+.ed2--corp { margin-top: clamp(90px, 11vw, 170px); }
+.empresas > .ed2 { width: min(var(--largura), 100% - 2 * var(--gutter)); margin-inline: auto; }
+@media (max-width: 900px) {
+  .ed2-topo { grid-template-columns: 1fr; align-items: start; gap: 22px; }
+  .ed2-titulo h2 { font-size: clamp(38px, 11vw, 64px); }
+  .ed2-fotos { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ed2-fotos .midia:nth-child(2) { grid-column: 1 / -1; order: -1; }
+  .ed2-fotos .mascara { height: clamp(220px, 62vw, 340px); }
+  .ed2-pilula .mascara { height: clamp(180px, 50vw, 280px); }
 }
-.ed-linha { position: absolute; display: block; overflow: hidden; padding: .06em .04em .1em; white-space: nowrap; }
-.ed-linha:first-child { left: -.06em; top: var(--l1, 8%); }
-.ed-linha--fim { right: -.04em; top: var(--l2, 47%); }
-.ed-linha em { text-transform: none; font-style: italic; color: var(--em); letter-spacing: -.01em; }
-.ed-linha > span { display: block; transform: translateY(110%); transition: transform 1.5s var(--ease); }
-.ed-linha--fim > span { transition-delay: .18s; }
-.ed-titulo.in .ed-linha > span, .ed-frase.in .ed-linha > span { transform: none; }
-.ed-foto { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: 2; margin: 0; }
-.ed-foto .mascara { aspect-ratio: var(--ar, 1); box-shadow: 0 40px 80px -36px rgb(73 50 90 / .5); }
-.ed-foto.midia--arco .mascara { --av: 35%; }
-.ed-foto--pilula .mascara { border-radius: 999px; }
-.ed-texto { position: absolute; z-index: 3; left: 0; bottom: 0; width: min(400px, 31%); }
-.ed-texto--dir { left: auto; right: 0; }
-.ed-texto .lead { margin-bottom: 24px; }
-.ed-texto .principios { margin-top: 6px; }
-.ed--ayurveda { --l2: 53%; }
-.ed--cursos { --l2: 70%; }
-
-/* frase-manifesto no meio das fotos (Corporativo) */
-.ed--corp { height: clamp(640px, 58vw, 900px); margin-top: clamp(90px, 11vw, 170px); margin-bottom: clamp(60px, 7vw, 110px); }
-.ed-frase { font-size: clamp(44px, 6vw, 100px); text-transform: none; line-height: .95; }
-.ed--corp .ed-linha { left: 0; right: 0; text-align: center; }
-.ed--corp .ed-linha:first-child { top: 35%; }
-.ed--corp .ed-linha--fim { top: 48%; }
-.empresas > .ed, .empresas > .corp-passos { width: min(var(--largura), 100% - 2 * var(--gutter)); margin-inline: auto; }
-.ed--corp .ed-foto .mascara { box-shadow: 0 40px 80px -30px rgb(0 0 0 / .6); }
-
-.corp-passos { list-style: none; padding: 0; margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
-.corp-passos li { border-top: 1px solid var(--linha); padding-top: 26px; }
-.corp-passos li:nth-child(2) { transition-delay: .12s; }
-.corp-passos li:nth-child(3) { transition-delay: .24s; }
-.corp-passos span { display: block; font: italic 300 26px/1 var(--fonte-titulo); color: var(--em); margin-bottom: 18px; }
-.corp-passos h3 { font-size: clamp(26px, 2.2vw, 34px); margin-bottom: .4em; }
-.corp-passos p { margin: 0; }
 
 /* ═══ Cardápio com foto que troca ao passar o mouse ═════════════════════ */
 .troca { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
@@ -857,24 +841,7 @@ html[data-tema="claro"] .cursor-halo { mix-blend-mode: multiply; background: rad
 /* ═══ Cursor no tema caramelo ══════════════════════════════════════════ */
 html[data-tema="creme"] .cursor-halo { mix-blend-mode: multiply; background: radial-gradient(circle, rgb(73 50 90 / .1), transparent 62%); }
 
-@media (max-width: 1080px) {
-  .ed { height: clamp(640px, 78vw, 900px); }
-  .ed-texto { width: min(360px, 36%); }
-}
 @media (max-width: 900px) {
-  .ed, .ed--corp { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; align-items: start; margin-top: 0; }
-  .ed--corp { margin-top: clamp(70px, 14vw, 110px); }
-  .ed-rotulo { grid-column: 1 / -1; margin-bottom: 0; }
-  .ed-titulo, .ed-frase { position: relative; inset: auto; grid-column: 1 / -1; font-size: clamp(50px, 15.5vw, 96px); margin-bottom: 12px; }
-  .ed-frase { font-size: clamp(38px, 10.5vw, 64px); }
-  .ed-linha, .ed-linha:first-child, .ed-linha--fim, .ed--corp .ed-linha, .ed--corp .ed-linha:first-child, .ed--corp .ed-linha--fim { position: relative; top: auto; left: auto; right: auto; }
-  .ed-linha--fim { text-align: right; }
-  .ed--corp .ed-linha { text-align: center; }
-  .ed-foto { position: relative; left: auto; top: auto; width: auto; }
-  .ed-foto:nth-of-type(even) { margin-top: 48px; }
-  .ed-foto.midia--circulo { align-self: center; }
-  .ed--corp .ed-foto:nth-of-type(n+5) { display: none; }
-  .ed-texto, .ed-texto--dir { position: relative; grid-column: 1 / -1; width: auto; left: auto; right: auto; bottom: auto; margin-top: 18px; }
   .corp-passos { grid-template-columns: 1fr; }
   .troca, .troca--inversa { grid-template-columns: 1fr; }
   .troca-midia { display: none; }
@@ -916,7 +883,7 @@ h2 { font-size: clamp(34px, 4.3vw, 70px); }
 h3, h4 { font-family: var(--fonte-sub); font-weight: 700; letter-spacing: -.005em; line-height: 1.22; text-transform: none; }
 h3 { font-size: clamp(20px, 1.6vw, 26px); }
 h4 { font-size: clamp(17px, 1.25vw, 19px); }
-h1 em, h2 em, h3 em, .destaque em, .ed-linha em, em { font-style: normal; color: var(--em); }
+h1 em, h2 em, h3 em, .destaque em, em { font-style: normal; color: var(--em); }
 i { font-style: normal; }
 .rotulo { font: 700 11px/1 var(--fonte-rotulo); letter-spacing: .24em; }
 .botao { font: 700 11.5px/1.35 var(--fonte-rotulo); letter-spacing: .16em; }
@@ -941,15 +908,10 @@ i { font-style: normal; }
 .faq summary { font: 700 clamp(16px, 1.25vw, 19px)/1.3 var(--fonte-sub); }
 .respira-texto { font: 200 clamp(28px, 4.2vmin, 44px)/1 var(--fonte-titulo); font-style: normal; text-transform: uppercase; letter-spacing: .08em; }
 .troca-legenda { font: 700 11.5px/1.3 var(--fonte-rotulo); font-style: normal; letter-spacing: .2em; text-transform: uppercase; }
-.ed-titulo { font: 200 clamp(46px, 8.6vw, 146px)/.98 var(--fonte-titulo); letter-spacing: .02em; }
-.ed-linha em { text-transform: uppercase; letter-spacing: .02em; }
-.ed-frase { font: 200 clamp(30px, 4.2vw, 70px)/1.05 var(--fonte-titulo); text-transform: uppercase; letter-spacing: .04em; }
 .estrelas { color: var(--em); }
 .dados dt, .rodape-links, .rodape-copy, .gema-tempo, .gema-relogio, .circuito-tipo, .circuito-meta, .midia figcaption, .g-item figcaption, .intro-pular { font-family: var(--fonte-rotulo); }
 .midia figcaption, .g-item figcaption { font-weight: 700; font-size: 10.5px; }
 @media (max-width: 900px) {
-  .ed-titulo { font-size: clamp(40px, 12.4vw, 80px); }
-  .ed-frase { font-size: clamp(28px, 8vw, 50px); }
 }
 
 /* ═══ Manual de marca: logo oficial ════════════════════════════════════ */
@@ -971,18 +933,35 @@ i { font-style: normal; }
 .i-esfera { fill: #FFFFFF; }
 .i-brilho { fill: #49325a; opacity: 1; }
 
-/* ═══ Manual de marca: ilustração (ramos de jabuticaba, tons de cinza, 23%) ═══ */
+/* ═══ Manual de marca: ilustração (ramos de jabuticaba, tons de cinza, 23%) ═══
+   Ficam no fundo, saindo pela borda da tela, atrás do conteúdo. Balançam devagar e
+   acompanham a rolagem com paralaxe leve. */
 .ilustra { position: absolute; z-index: 0; pointer-events: none; opacity: .23; background: var(--ilustra, #FFFFFF);
-  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
-.ilustra--dir { --m: url("assets/img/ilustra-ramo-dir.webp"); aspect-ratio: 900 / 1460; width: clamp(200px, 26vw, 420px); right: 0; top: 0; }
-.ilustra--esq { --m: url("assets/img/ilustra-ramo-esq.webp"); aspect-ratio: 1080 / 1470; width: clamp(220px, 30vw, 480px); left: 0; bottom: 0; }
-.secao > .ilustra--dir { right: calc(50% - 50vw); }
-.secao > .ilustra--esq { left: calc(50% - 50vw); }
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+  transform-origin: 50% 0; animation: balanca 18s ease-in-out infinite; }
+.ilustra:nth-of-type(2n) { animation-duration: 23s; animation-delay: -7s; }
+@keyframes balanca { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.4deg; } }
+.ilustra--dir { --m: url("assets/img/ilustra-ramo-dir.webp"); aspect-ratio: 900 / 1460; width: clamp(200px, 26vw, 420px); top: 0; }
+.ilustra--esq { --m: url("assets/img/ilustra-ramo-esq.webp"); aspect-ratio: 1080 / 1470; width: clamp(220px, 30vw, 480px); bottom: 0; }
+/* ramo inteiro da página de ilustração do manual: já vem em tons de cinza */
+.ilustra--centro { aspect-ratio: 1250 / 1300; width: clamp(240px, 30vw, 500px); background: url("assets/img/ilustra-ramo-centro.webp") center / contain no-repeat; -webkit-mask: none; mask: none; }
+[data-tema="noite"] > .ilustra--centro, [data-tema="petroleo"] > .ilustra--centro { filter: brightness(1.9); }
+.il-dir { right: 0; }
+.il-esq { left: 0; }
+.ilustra--centro.il-dir { right: -5vw; }
+.ilustra--centro.il-esq { left: -5vw; }
+.il-espelho { scale: -1 1; }
+.secao > .il-dir { right: calc(50% - 50vw); }
+.secao > .il-esq { left: calc(50% - 50vw); }
+.secao > .ilustra--centro.il-dir { right: calc(50% - 50vw - 5vw); }
+.secao > .ilustra--centro.il-esq { left: calc(50% - 50vw - 5vw); }
+.empresas > .ilustra--centro.il-dir { right: -5vw; }
 .secao > :not(.ilustra) { position: relative; z-index: 1; }
-.secao > .ed, .secao > .troca { position: relative; }
-.hero > .ilustra { z-index: 0; }
-.final > .ilustra { z-index: 0; }
-@media (max-width: 760px) { .ilustra { opacity: .16; } .ilustra--dir { width: 46vw; } .ilustra--esq { width: 54vw; } }
+.hero > .ilustra, .final > .ilustra { z-index: 0; }
+@media (max-width: 760px) {
+  .ilustra { opacity: .16; }
+  .ilustra--dir { width: 46vw; } .ilustra--esq { width: 54vw; } .ilustra--centro { width: 62vw; }
+}
 
 /* ═══ Manual de marca: cores fixas de componentes ═════════════════════ */
 .empresas { background: #32465a; }
@@ -998,5 +977,5 @@ i { font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .marquee-trilho { animation: none; }
-  .revelar, .revelar-pai .mascara, .linhas.pronto .l > span, .ed-linha > span { opacity: 1; transform: none; clip-path: none; }
+  .revelar, .revelar-pai .mascara, .linhas.pronto .l > span { opacity: 1; transform: none; clip-path: none; }
 }
