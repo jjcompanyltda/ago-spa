@@ -3,7 +3,7 @@
    Tudo o que muda sem mexer no resto do código fica aqui.
    ───────────────────────────────────────────────────────────────────────── */
 window.CONFIG = {
-  nome: "Àgò spa & bem viver",
+  nome: "Àgò Spa & Bem Viver",
 
   whatsapp: {
     numero: "5531998000434", // só dígitos: DDI + DDD + número
