@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Àgò Spa &amp; Bem Viver · Links</title>
+  <meta name="description" content="Agende pelo WhatsApp e conheça o Àgò Spa & Bem Viver, no São Bento, em Belo Horizonte.">
+  <meta name="theme-color" content="#49325a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Àgò Spa &amp; Bem Viver · Links">
+  <meta property="og:description" content="Agende pelo WhatsApp e conheça o Àgò.">
+  <meta property="og:image" content="assets/og.jpg">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/open-sauce-one-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200&display=swap" rel="stylesheet">
+  <style>
+    /* Mesma identidade do site (manual de marca): jabuticaba, creme e petróleo;
+       títulos em Portal (Raleway fina até chegar o arquivo), texto em Open Sauce One. */
+    @font-face { font-family: "Open Sauce One"; src: url("assets/fonts/open-sauce-one-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Open Sauce One"; src: url("assets/fonts/open-sauce-one-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Portal"; src: local("Portal"), local("PortalRegular"), local("Portal Regular"); font-weight: 100 400; font-display: swap; }
+
+    :root {
+      --jabuticaba: #49325a;
+      --creme: #d7c5b1;
+      --petroleo: #32465a;
+      --creme-claro: #F3EEE8;
+      --titulo: "Portal", "Raleway", "Helvetica Neue", sans-serif;
+      --texto: "Open Sauce One", system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(.2, .7, .1, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      background: var(--jabuticaba); color: var(--creme-claro);
+      font: 400 16px/1.6 var(--texto); -webkit-font-smoothing: antialiased;
+      display: grid; place-items: center; overflow-x: clip; position: relative;
+    }
+
+    /* Ramos de jabuticaba (ilustração do manual: tons de cinza, 23%) */
+    .ramo { position: fixed; pointer-events: none; opacity: .23; background: #FFFFFF; transform-origin: 50% 0;
+      -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; animation: balanca 18s ease-in-out infinite; }
+    .ramo--dir { --m: url("assets/img/ilustra-ramo-dir.webp"); aspect-ratio: 900 / 1460; width: clamp(170px, 30vw, 400px); right: 0; top: 0; }
+    .ramo--esq { --m: url("assets/img/ilustra-ramo-esq.webp"); aspect-ratio: 1080 / 1470; width: clamp(190px, 34vw, 440px); left: 0; bottom: 0; animation-duration: 23s; animation-delay: -7s; transform-origin: 50% 100%; }
+    @keyframes balanca { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.4deg; } }
+
+    main { position: relative; z-index: 1; width: min(440px, 100% - 40px); padding: max(56px, env(safe-area-inset-top)) 0 max(40px, env(safe-area-inset-bottom)); display: grid; justify-items: center; text-align: center; }
+
+    /* Logo vertical oficial (máscara herda a cor branca, versão negativa do manual) */
+    .logo { width: clamp(132px, 38vw, 168px); aspect-ratio: 692 / 920; background: #FFFFFF;
+      -webkit-mask: url("assets/logo-vertical-oficial.png") center / contain no-repeat; mask: url("assets/logo-vertical-oficial.png") center / contain no-repeat; }
+    h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .frase { margin: 34px 0 12px; font: 200 clamp(21px, 5.6vw, 26px)/1.25 var(--titulo); letter-spacing: .1em; text-transform: uppercase; color: var(--creme-claro); text-wrap: balance; }
+    .local { margin: 0 0 34px; font: 700 10.5px/1 var(--texto); letter-spacing: .26em; text-transform: uppercase; color: var(--creme); }
+
+    /* Botões */
+    .links { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 14px; }
+    .botao {
+      position: relative; display: grid; grid-template-columns: 22px 1fr 22px; align-items: center; gap: 12px;
+      min-height: 64px; padding: 14px 22px; border-radius: 999px; text-decoration: none;
+      font: 700 13px/1.3 var(--texto); letter-spacing: .14em; text-transform: uppercase;
+      border: 1px solid rgb(215 197 177 / .45); color: var(--creme-claro); background: rgb(243 238 232 / .05);
+      transition: transform .5s var(--ease), background-color .4s, border-color .4s, box-shadow .5s var(--ease);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .botao svg { width: 20px; height: 20px; justify-self: center; }
+    .icone-ago { width: 18px; height: 21px; justify-self: center; background: currentColor; -webkit-mask: url("assets/simbolo-oficial.png") center / contain no-repeat; mask: url("assets/simbolo-oficial.png") center / contain no-repeat; }
+    .botao .seta { opacity: .55; transition: transform .5s var(--ease), opacity .3s; }
+    .botao:hover, .botao:focus-visible { transform: translateY(-2px); border-color: var(--creme); background: rgb(243 238 232 / .1); box-shadow: 0 16px 34px -18px rgb(0 0 0 / .5); }
+    .botao:hover .seta, .botao:focus-visible .seta { transform: translateX(4px); opacity: 1; }
+    .botao--principal { background: var(--creme); border-color: var(--creme); color: var(--jabuticaba); }
+    .botao--principal:hover, .botao--principal:focus-visible { background: #e1d3c3; border-color: #e1d3c3; }
+    :focus-visible { outline: 1.5px solid var(--creme); outline-offset: 4px; }
+
+    .rodape { margin-top: 40px; display: grid; justify-items: center; gap: 18px; }
+    .social { display: flex; gap: 12px; }
+    .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(215 197 177 / .35); color: var(--creme); transition: border-color .3s, background-color .3s; }
+    .social a:hover { border-color: var(--creme); background: rgb(243 238 232 / .06); }
+    .social svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .assinatura { margin: 0; font: 400 11px/1.6 var(--texto); letter-spacing: .14em; color: rgb(215 197 177 / .75); }
+
+    /* Entrada suave */
+    .entra { opacity: 0; transform: translateY(14px); animation: entra 1s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms + 100ms); }
+    @keyframes entra { to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .entra { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <span class="ramo ramo--dir" aria-hidden="true"></span>
+  <span class="ramo ramo--esq" aria-hidden="true"></span>
+
+  <main>
+    <h1>Àgò Spa &amp; Bem Viver</h1>
+    <span class="logo entra" style="--i: 0" role="img" aria-label="Àgò spa & bem viver"></span>
+    <p class="frase entra" style="--i: 1">Com licença, pode entrar.</p>
+    <p class="local entra" style="--i: 2">São Bento · Belo Horizonte</p>
+
+    <!-- Para criar um botão novo, copie uma linha <li> e troque o texto, o link e o ícone. -->
+    <ul class="links">
+      <li class="entra" style="--i: 3">
+        <a class="botao botao--principal" data-wa="Olá! Vim pelo Instagram do Àgò e gostaria de agendar um horário ou tirar uma dúvida." href="https://wa.me/5531998000434" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+          <span>Agendamento e dúvidas</span>
+          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      <li class="entra" style="--i: 4">
+        <a class="botao" data-site href="/" rel="noopener">
+          <span class="icone-ago" aria-hidden="true"></span>
+          <span>Conheça o Àgò</span>
+          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+    </ul>
+
+    <footer class="rodape entra" style="--i: 5">
+      <div class="social">
+        <a href="https://www.instagram.com/ago.spa/" target="_blank" rel="noopener" aria-label="Instagram do Àgò">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Professor+Jos%C3%A9+Renault+67,+Belo+Horizonte+MG" target="_blank" rel="noopener" aria-label="Como chegar ao Àgò">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        </a>
+      </div>
+      <p class="assinatura">Àgò Spa &amp; Bem Viver</p>
+    </footer>
+  </main>
+
+  <script>
+    /* Configuração da página de links.
+       SITE: endereço do site principal. Com a página em /links, "/" já leva à home.
+       Se a página for para um subdomínio (ex.: links.agospabrasil.com), troque por "https://agospabrasil.com". */
+    const SITE = "/";
+    const WHATSAPP = "5531998000434";
+    document.querySelectorAll("[data-wa]").forEach((a) => {
+      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.wa);
+    });
+    document.querySelectorAll("[data-site]").forEach((a) => { a.href = SITE; });
+  </script>
+</body>
+</html>
