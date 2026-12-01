@@ -22,8 +22,8 @@ window.CONFIG = {
   // Abertura "a travessia": frames do vídeo fatiado (valores impressos pelo fatiar_frames.sh)
   frames: {
     total: 150,
-    desktop: "assets/frames/sala-desktop/f_{n}.webp",
-    mobile: "assets/frames/sala-mobile/f_{n}.webp",
+    desktop: "assets/frames/desktop/f_{n}.webp",
+    mobile: "assets/frames/mobile/f_{n}.webp",
   },
 
   intro: {
