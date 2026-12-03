@@ -784,6 +784,16 @@ html.webgl-ok .hero-reserva { display: none; }
 html[data-tema="claro"] .cursor-halo { mix-blend-mode: multiply; background: radial-gradient(circle, rgb(215 197 177 / .22), transparent 62%); }
 @media (pointer: coarse) { .cursor-halo { display: none; } }
 
+/* passos do Corporativo (i, ii, iii) */
+.empresas > .corp-passos { width: min(var(--largura), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.corp-passos { list-style: none; padding: 0; margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.corp-passos li { border-top: 1px solid var(--linha); padding-top: 26px; }
+.corp-passos li:nth-child(2) { transition-delay: .12s; }
+.corp-passos li:nth-child(3) { transition-delay: .24s; }
+.corp-passos span { display: block; color: var(--em); margin-bottom: 18px; }
+.corp-passos h3 { font-size: clamp(26px, 2.2vw, 34px); margin-bottom: .4em; }
+.corp-passos p { margin: 0; }
+
 /* ═══ Abertura das seções (Massagens, Ayurveda, Cursos, Corporativo) ═══
    Organizado: título e texto lado a lado; embaixo, três fotos alinhadas na mesma altura. */
 .ed2 { margin-bottom: clamp(70px, 9vw, 140px); }
@@ -966,8 +976,10 @@ i { font-style: normal; }
 /* ═══ Manual de marca: cores fixas de componentes ═════════════════════ */
 .empresas { background: #32465a; }
 .empresas-detalhe .mascara { outline-color: #32465a; }
-.whats-botao { color: #49325a; background: #d7c5b1; box-shadow: 0 16px 34px -12px rgb(0 0 0 / .35); }
-.whats-botao::after { border-color: rgb(215 197 177 / .55); }
+/* botão do WhatsApp sempre no verde do WhatsApp, em qualquer seção */
+.whats-botao { color: #FFFFFF; background: #25D366; box-shadow: 0 16px 34px -12px rgb(0 0 0 / .4); }
+.whats-botao:hover { background: #1EBE5A; }
+.whats-botao::after { border-color: rgb(37 211 102 / .6); }
 .whats-menu { background: rgb(73 50 90 / .94); }
 .final { background: #49325a; }
 .rodape { background: var(--bg); }
