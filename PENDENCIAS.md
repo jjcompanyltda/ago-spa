@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 07/12/2026 14:40 pela sessão de ago-spa.
+> Atualizado em 07/12/2026 14:50 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -17,6 +17,7 @@
 - [x] Cursos com as 6 fotos novas (07/12/2026)
 - [x] O espaço: foto da chaleira no lugar de "Toalhas enroladas" (07/12/2026)
 - [x] Massagens: foto nova do toque na cabeça (07/12/2026)
+- [x] Day Spa: "SPA dos Pés" com foto nova (07/12/2026)
 
 ## Em andamento
 
