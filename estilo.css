@@ -429,8 +429,14 @@ html.webgl-ok .hero-reserva { display: none; }
 .principios { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 4px; }
 .principios li { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--linha); color: var(--tx); }
 .principios span { font: italic 300 20px/1 var(--fonte-titulo); color: var(--em); min-width: 26px; }
+/* bio da Michele: a foto acompanha o texto longo; "Nosso propósito" vem depois */
+.grade--sobre { align-items: start; }
+.sobre-foto { position: sticky; top: 14vh; }
+.sobre-fecho { font: italic 300 clamp(22px, 1.9vw, 28px)/1.3 var(--fonte-titulo); color: var(--em); margin: 30px 0; }
+.proposito { width: min(760px, 100% - 2 * var(--gutter)); margin: clamp(90px, 11vw, 170px) auto 0; }
 @media (max-width: 900px) {
   .grade--sobre { grid-template-columns: 1fr; }
+  .sobre-foto { position: relative; top: auto; }
   .sobre-foto { max-width: 380px; }
 }
 

@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 03/12/2026 pela sessão de ago-spa.
+> Atualizado em 07/12/2026 14:40 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -12,20 +12,23 @@
 - [x] Botão do WhatsApp sempre verde (03/12/2026)
 - [x] Corporativo com as 15 fotos novas, sem repetição (03/12/2026)
 - [x] Lista de passos do Corporativo de volta em três colunas (03/12/2026)
+- [x] Bio da Michele no Sobre, com "Nosso propósito" logo depois (07/12/2026)
+- [x] Seção "Como é a sua visita" retirada (07/12/2026)
+- [x] Cursos com as 6 fotos novas (07/12/2026)
+- [x] O espaço: foto da chaleira no lugar de "Toalhas enroladas" (07/12/2026)
+- [x] Massagens: foto nova do toque na cabeça (07/12/2026)
 
 ## Em andamento
 
 ## Falta fazer
 - Apresentação "Um pedido de licença" no início do site
-- Tirar a seção "Como é a sua visita"
 - Ponto III: "Retornar mais leve"
 - Seção Imersões (Yoga e Cerimônias Nixi Pae)
-- Trocar o texto do Sobre pela apresentação da Michele Carneiro
 - Faixa de serviços da seção Cursos (com a lista dos cursos)
 - Ligar o domínio (agospabrasil.com e links.) e ajustar o SITE no links.html
 
 ## Com o João
-- Enviar a bio da Michele (vai abaixo da foto dela)
+- Enviar a foto da parte "Nosso propósito"
 - Enviar as fotos da seção Imersões
 - Enviar a lista de cursos para a faixa
 - Decidir se o cartão Maha Lilah continua no Day Spa (já está também no menu de Ayurveda)
