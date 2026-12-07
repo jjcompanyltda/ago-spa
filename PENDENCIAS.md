@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 07/12/2026 15:05 pela sessão de ago-spa.
+> Atualizado em 07/12/2026 15:40 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -20,6 +20,7 @@
 - [x] Day Spa: "SPA dos Pés" com foto nova (07/12/2026)
 - [x] Massagens: fotos novas da Thai e da Terapêutica, e Abhyanga e Reflexologia podal no menu (07/12/2026)
 - [x] Cursos: mais 3 fotos na faixa (07/12/2026)
+- [x] Celular: fim da forma gigante nos cartões, dos pulos na rolagem e da abertura no meio da página; rolagem mais leve (07/12/2026)
 
 ## Em andamento
 
@@ -31,6 +32,7 @@
 - Ligar o domínio (agospabrasil.com e links.) e ajustar o SITE no links.html
 
 ## Com o João
+- Testar o site no iPhone depois de subir (Cmd+Shift+R / recarregar)
 - Enviar a foto da parte "Nosso propósito"
 - Enviar as fotos da seção Imersões
 - Enviar a lista de cursos para a faixa

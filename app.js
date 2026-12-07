@@ -6,6 +6,14 @@
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const celular = () => matchMedia("(max-width: 760px)").matches;
   const ponteiroFino = matchMedia("(pointer: fine)").matches;
+  // a página sempre abre no começo (o navegador não devolve a rolagem antiga no meio da travessia)
+  if ("scrollRestoration" in history && !location.hash) history.scrollRestoration = "manual";
+  /* No celular a barra do navegador aparece e some e dispara "resize" sem a largura mudar.
+     Só refazemos as medidas quando a largura muda, senão a página pula e o vídeo pisca. */
+  const aoMudarLargura = (fn) => { let l = innerWidth; addEventListener("resize", () => { if (innerWidth === l) return; l = innerWidth; fn(); }); };
+  // o laço de animação só trabalha quando a rolagem mexe (ou algo pede mais alguns quadros)
+  let quadrosExtras = 2;
+  const acordar = () => { quadrosExtras = Math.max(quadrosExtras, 2); };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -133,14 +141,17 @@
   $$(".revelar-pai, .revelar").forEach((el) => ioRevelar.observe(el));
 
   /* ── Parallax leve (propriedade translate, para não brigar com transform) */
-  const paralaxe = reduzir ? [] : $$("[data-parallax]");
+  // no celular fica desligado: empurrava as fotos umas sobre as outras e pesava a rolagem
+  const paralaxe = reduzir || celular() ? [] : $$("[data-parallax]");
   const moverParalaxe = () => {
-    for (const img of paralaxe) {
+    // primeiro lê todas as medidas, depois escreve (evita recalcular a página a cada foto)
+    const h = innerHeight;
+    const novos = paralaxe.map((img) => {
       const r = img.parentElement.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > innerHeight + 100) continue;
-      const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      img.style.translate = `0 ${(c * -parseFloat(img.dataset.parallax) * 600).toFixed(1)}px`;
-    }
+      if (r.bottom < -100 || r.top > h + 100) return null;
+      return `0 ${(((r.top + r.height / 2 - h / 2) / h) * -parseFloat(img.dataset.parallax) * 600).toFixed(1)}px`;
+    });
+    novos.forEach((v, i) => { if (v !== null) paralaxe[i].style.translate = v; });
   };
 
   /* ── A travessia: rolagem que toca o vídeo ──────────────────────────── */
@@ -190,14 +201,17 @@
     }
     const ajustar = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
+      const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+      if (w === canvas.width && h === canvas.height) return; // mudar o tamanho apaga o quadro: só quando precisa
+      canvas.width = w; canvas.height = h;
       desenhado = -1; desenhar(Math.round(atual), true);
     };
-    const progresso = () => {
-      const r = cine.getBoundingClientRect();
-      return limitar(-r.top / ((cine.offsetHeight - innerHeight) || 1));
-    };
+    // percurso medido com o palco (100svh, fixo): a barra do navegador não faz o filme pular
+    const palcoCine = $(".cine-palco", cine);
+    let percurso = 1;
+    const medirCine = () => { percurso = (cine.offsetHeight - (palcoCine?.offsetHeight || innerHeight)) || 1; };
+    medirCine(); aoMudarLargura(medirCine); addEventListener("load", medirCine);
+    const progresso = () => limitar(-cine.getBoundingClientRect().top / percurso);
     const aplicar = (p) => {
       for (const m of momentos) {
         const de = +m.dataset.de, ate = +m.dataset.ate;
@@ -210,16 +224,18 @@
       porta.style.visibility = abre >= 1 ? "hidden" : "visible";
       barra.style.setProperty("--p", p.toFixed(4));
     };
+    // devolve true enquanto o filme ainda está alcançando a rolagem
     atualizarCine = () => {
-      if (!ativoCine) return;
+      if (!ativoCine) return false;
       const alvo = progresso() * (total - 1);
       atual += (alvo - atual) * (reduzir ? 1 : 0.16);
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
       desenhar(Math.round(atual));
       aplicar(atual / (total - 1));
+      return atual !== alvo;
     };
-    new IntersectionObserver(([e]) => { ativoCine = e.isIntersecting; }, { rootMargin: "10% 0px" }).observe(cine);
-    addEventListener("resize", ajustar);
+    new IntersectionObserver(([e]) => { ativoCine = e.isIntersecting; if (ativoCine) acordar(); }, { rootMargin: "10% 0px" }).observe(cine);
+    aoMudarLargura(ajustar);
     ajustar();
     aplicar(0);
 
@@ -238,7 +254,14 @@
           fase: Math.random() * 6.28, vel: 0.004 + Math.random() * 0.01, a: 0.25 + Math.random() * 0.55,
         }));
       };
-      criar(); addEventListener("resize", criar);
+      criar(); aoMudarLargura(criar);
+      // um único brilho desenhado uma vez e carimbado (antes eram dezenas de gradientes por quadro)
+      const brilhoImg = document.createElement("canvas");
+      brilhoImg.width = brilhoImg.height = 64;
+      const bc = brilhoImg.getContext("2d");
+      const gb = bc.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gb.addColorStop(0, "rgba(243, 238, 232, 1)"); gb.addColorStop(1, "rgba(215, 197, 177, 0)");
+      bc.fillStyle = gb; bc.fillRect(0, 0, 64, 64);
       const passo = () => {
         if (ativoCine) {
           pc.clearRect(0, 0, poeira.width, poeira.height);
@@ -246,12 +269,11 @@
           for (const q of parts) {
             q.fase += q.vel; q.y += q.vy; q.x += Math.sin(q.fase) * 0.25;
             if (q.y < -10) { q.y = poeira.height + 10; q.x = Math.random() * poeira.width; }
-            const brilho = q.a * (0.55 + 0.45 * Math.sin(q.fase * 2.3));
-            const g = pc.createRadialGradient(q.x, q.y, 0, q.x, q.y, q.r * 4);
-            g.addColorStop(0, `rgba(243, 238, 232, ${brilho})`);
-            g.addColorStop(1, "rgba(215, 197, 177, 0)");
-            pc.fillStyle = g; pc.beginPath(); pc.arc(q.x, q.y, q.r * 4, 0, 6.283); pc.fill();
+            pc.globalAlpha = q.a * (0.55 + 0.45 * Math.sin(q.fase * 2.3));
+            const t = q.r * 8;
+            pc.drawImage(brilhoImg, q.x - t / 2, q.y - t / 2, t, t);
           }
+          pc.globalAlpha = 1;
         }
         requestAnimationFrame(passo);
       };
@@ -273,13 +295,19 @@
       const pct = visto ? Math.min(100, (+p.dataset.minutos / 420) * 100) : 0;
       tempo.style.strokeDasharray = `${pct.toFixed(2)} 100`;
     };
-    const escolher = (gema, focar) => {
+    const escolher = (gema, focar, rolarAba = true) => {
       atualGema = gema;
       daySpa.dataset.gema = gema;
       abas.forEach((a) => {
         const on = a.dataset.gema === gema;
         a.setAttribute("aria-selected", String(on)); a.tabIndex = on ? 0 : -1;
-        if (on) { if (focar) a.focus(); relogio.textContent = $(".gema-tempo", a).textContent; if (celular()) a.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }
+        if (on) {
+          if (focar) a.focus({ preventScroll: true });
+          relogio.textContent = $(".gema-tempo", a).textContent;
+          // no celular só a fileira de abas corre de lado (scrollIntoView rolava a página inteira até aqui ao abrir o site)
+          const fila = a.parentElement;
+          if (rolarAba && fila.scrollWidth > fila.clientWidth) fila.scrollTo({ left: fila.scrollLeft + a.getBoundingClientRect().left - fila.getBoundingClientRect().left - (fila.clientWidth - a.offsetWidth) / 2, behavior: reduzir ? "auto" : "smooth" });
+        }
       });
       paineis.forEach((p) => { const on = p.dataset.gema === gema; p.classList.toggle("ativo", on); p.inert = !on; p.setAttribute("aria-hidden", String(!on)); });
       desenharTempo();
@@ -295,35 +323,40 @@
         if (j !== null) { e.preventDefault(); escolher(abas[j].dataset.gema, true); }
       });
     });
-    escolher(atualGema);
+    escolher(atualGema, false, false);
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { visto = true; setTimeout(desenharTempo, 300); o.disconnect(); } }, { threshold: 0.35 }).observe($(".gema-cena", daySpa));
   }
 
   /* ── Galeria horizontal que corre com a rolagem ─────────────────────── */
   const galeria = $(".galeria");
   const trilho = galeria && $(".galeria-trilho", galeria);
-  let curso = 0;
+  const palcoGaleria = galeria && $(".galeria-palco", galeria);
+  let curso = 0, alturaPalco = 0, centros = [];
+  const figuras = galeria ? $$(".g-item", trilho) : [];
+  // a altura vem do palco (100svh, fixa), não do innerHeight, que muda com a barra do navegador
   const medirGaleria = () => {
     if (!galeria) return;
+    alturaPalco = palcoGaleria.offsetHeight || innerHeight;
     curso = Math.max(0, trilho.scrollWidth - innerWidth);
-    galeria.style.height = `${curso + innerHeight}px`;
+    galeria.style.height = `${curso + alturaPalco}px`;
+    centros = figuras.map((f) => f.offsetLeft + f.offsetWidth / 2);
+    acordar();
   };
   const moverGaleria = () => {
     if (!galeria) return;
     const r = galeria.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = limitar(-r.top / ((galeria.offsetHeight - innerHeight) || 1));
-    trilho.style.transform = `translate3d(${(-p * curso).toFixed(1)}px, 0, 0)`;
-    if (!reduzir) for (const fig of trilho.children) {
-      if (!fig.classList.contains("g-item")) continue;
-      const fr = fig.getBoundingClientRect();
-      const d = Math.abs(fr.left + fr.width / 2 - innerWidth / 2) / innerWidth;
+    const p = limitar(-r.top / ((galeria.offsetHeight - alturaPalco) || 1));
+    const x = -p * curso;
+    trilho.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+    if (!reduzir) figuras.forEach((fig, i) => {
+      const d = Math.abs(centros[i] + x - innerWidth / 2) / innerWidth;
       fig.style.setProperty("--gb", (1 - limitar(d * 1.3) * 0.32).toFixed(3));
       fig.style.setProperty("--gs", (1 - limitar(d * 1.3) * 0.25).toFixed(3));
-    }
+    });
   };
   medirGaleria();
-  addEventListener("resize", medirGaleria);
+  aoMudarLargura(medirGaleria);
   addEventListener("load", medirGaleria);
   $$("img", trilho || document.createElement("div")).forEach((img) => img.addEventListener("load", medirGaleria, { once: true }));
 
@@ -364,16 +397,25 @@
 
   /* ── Faixas de fotos: correm na horizontal conforme a rolagem ─────────── */
   const trilhos = reduzir ? [] : $$(".fita-trilho");
+  let sobras = [];
+  const medirFitas = () => { sobras = trilhos.map((t) => Math.max(0, t.scrollWidth - t.parentElement.clientWidth)); acordar(); };
+  medirFitas();
+  aoMudarLargura(medirFitas);
+  addEventListener("load", medirFitas);
+  trilhos.forEach((t) => $$("img", t).forEach((img) => img.addEventListener("load", medirFitas, { once: true })));
   const moverFitas = () => {
-    for (const t of trilhos) {
-      const caixa = t.parentElement;
-      const r = caixa.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > innerHeight + 50) continue;
-      const p = limitar((innerHeight - r.top) / (innerHeight + r.height));
-      const sobra = Math.max(0, t.scrollWidth - caixa.clientWidth);
+    const h = innerHeight;
+    const novos = trilhos.map((t) => {
+      const r = t.parentElement.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > h + 50) return null;
+      return limitar((h - r.top) / (h + r.height));
+    });
+    novos.forEach((p, i) => {
+      if (p === null) return;
+      const t = trilhos[i], sobra = sobras[i];
       const x = t.dataset.dir === "-1" ? -sobra * (1 - p) : -sobra * p;
       t.style.translate = x.toFixed(1) + "px 0";
-    }
+    });
   };
 
   /* ── Visita: passos trocam a mídia fixa ─────────────────────────────── */
@@ -569,6 +611,16 @@
   const aoRolar = () => { topo.classList.toggle("rolou", scrollY > 30); };
   addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
-  const laco = () => { atualizarCine(); moverGaleria(); moverParalaxe(); moverFitas(); requestAnimationFrame(laco); };
+  let ultimoY = -1;
+  const laco = () => {
+    const y = scrollY;
+    if (y !== ultimoY) { ultimoY = y; acordar(); }
+    const cineMexendo = atualizarCine();
+    if (quadrosExtras > 0 || cineMexendo) {
+      moverGaleria(); moverParalaxe(); moverFitas();
+      if (quadrosExtras > 0) quadrosExtras--;
+    }
+    requestAnimationFrame(laco);
+  };
   requestAnimationFrame(laco);
 })();

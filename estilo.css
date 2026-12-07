@@ -997,3 +997,21 @@ i { font-style: normal; }
   .marquee-trilho { animation: none; }
   .revelar, .revelar-pai .mascara, .linhas.pronto .l > span { opacity: 1; transform: none; clip-path: none; }
 }
+
+/* ═══ Celular e telas de toque: estável e leve ════════════════════════
+   O Safari do iPhone quebra o 3D dos cartões dentro da lista que rola de lado
+   (o cartão some e a foto aparece gigante) e o desfoque de fundo pesa na rolagem. */
+@media (hover: none), (pointer: coarse) {
+  .cartoes { perspective: none; }
+  .cartao { transform: none; transform-style: flat; }
+  .cartao-foto, .cartao h4 { transform: none; }
+  .cartao::after { display: none; }
+  .painel { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .painel--vidro { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(160deg, rgb(73 50 90 / .86), rgb(73 50 90 / .78)); }
+  .topo.rolou { background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .galeria-trilho, .fita-trilho { will-change: auto; }
+}
+@media (max-width: 760px) {
+  [data-parallax] { translate: none !important; }
+  .sobre-foto { position: relative; top: auto; }
+}
