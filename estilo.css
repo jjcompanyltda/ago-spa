@@ -467,7 +467,7 @@ html.webgl-ok .hero-reserva { display: none; }
 .lista-ritual a:hover .lr-seta { transform: translateX(5px); color: var(--creme); }
 
 .rituais-subtitulo { text-align: left; margin-bottom: 36px; font-style: italic; color: var(--em); }
-.cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); perspective: 1200px; }
+.cartoes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); perspective: 1200px; }
 .cartao {
   position: relative; border-radius: var(--raio); padding: 18px 18px 26px;
   background: linear-gradient(170deg, rgb(73 50 90 / .38), rgb(73 50 90 / .25));
@@ -491,7 +491,7 @@ html.webgl-ok .hero-reserva { display: none; }
 .link-agendar { align-self: flex-start; font: 400 11.5px/1 var(--fonte-rotulo); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--creme); padding: 10px 0; border-bottom: 1px solid rgb(215 197 177 / .4); transition: border-color .3s; }
 .link-agendar:hover { border-color: var(--creme); }
 @media (max-width: 1080px) {
-  .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cartao:nth-child(even) { margin-top: 0; }
 }
 @media (max-width: 900px) {

@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 08/12/2026 08:30 pela sessão de ago-spa.
+> Atualizado em 08/12/2026 09:10 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -22,6 +22,8 @@
 - [x] Cursos: mais 3 fotos na faixa (07/12/2026)
 - [x] Celular: fim da forma gigante nos cartões, dos pulos na rolagem e da abertura no meio da página; rolagem mais leve (07/12/2026)
 - [x] Travessia: "As nossas mãos sabem onde o cansaço mora" no lugar de "As mãos da Michele" (08/12/2026)
+- [x] Ayurveda: fotos novas em Abhyanga, Garshana, Shirodhara e Tratamento; novo ritual Abhyanga com Shirodhara; foto nova da Maha Lilah (08/12/2026)
+- [x] Day Spa: cartão SPA Encontro em "Também no Àgò" (08/12/2026)
 
 ## Em andamento
 
