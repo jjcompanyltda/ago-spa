@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 08/12/2026 09:10 pela sessão de ago-spa.
+> Atualizado em 08/12/2026 09:50 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -24,6 +24,7 @@
 - [x] Travessia: "As nossas mãos sabem onde o cansaço mora" no lugar de "As mãos da Michele" (08/12/2026)
 - [x] Ayurveda: fotos novas em Abhyanga, Garshana, Shirodhara e Tratamento; novo ritual Abhyanga com Shirodhara; foto nova da Maha Lilah (08/12/2026)
 - [x] Day Spa: cartão SPA Encontro em "Também no Àgò" (08/12/2026)
+- [x] Nova seção 07 Vivências (yoga e cerimônias Nixi Pae): 17 fotos, condutores com foto e bio, item no menu (08/12/2026)
 
 ## Em andamento
 
@@ -42,3 +43,6 @@
 - Decidir se o cartão Maha Lilah continua no Day Spa (já está também no menu de Ayurveda)
 - Arquivo da fonte Portal com licença para web
 - Configurar o domínio na Vercel e o DNS na Hostinger
+- Enviar foto e bio de Adana Kambeba (condutora) e confirmar se Pajé Gildo Bane entra como condutor
+- Confirmar o fim do texto do SPA Encontro (a mensagem chegou cortada)
+- Informar a duração de Abhyanga com Shirodhara, Abhyanga e Reflexologia podal (Massagens)
