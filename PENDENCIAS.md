@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 08/12/2026 09:50 pela sessão de ago-spa.
+> Atualizado em 08/12/2026 10:05 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -25,6 +25,7 @@
 - [x] Ayurveda: fotos novas em Abhyanga, Garshana, Shirodhara e Tratamento; novo ritual Abhyanga com Shirodhara; foto nova da Maha Lilah (08/12/2026)
 - [x] Day Spa: cartão SPA Encontro em "Também no Àgò" (08/12/2026)
 - [x] Nova seção 07 Vivências (yoga e cerimônias Nixi Pae): 17 fotos, condutores com foto e bio, item no menu (08/12/2026)
+- [x] Nosso propósito: fotos da jabuticabeira e da flor (08/12/2026)
 
 ## Em andamento
 
@@ -37,7 +38,6 @@
 
 ## Com o João
 - Testar o site no iPhone depois de subir (Cmd+Shift+R / recarregar)
-- Enviar a foto da parte "Nosso propósito"
 - Enviar as fotos da seção Imersões
 - Enviar a lista de cursos para a faixa
 - Decidir se o cartão Maha Lilah continua no Day Spa (já está também no menu de Ayurveda)
