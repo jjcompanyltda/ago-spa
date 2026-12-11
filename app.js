@@ -440,6 +440,22 @@
   }), { threshold: 0.2 });
   $$(".video-ambiente").forEach((v) => ioVideo.observe(v));
 
+  /* ── SPA Encontro: as fotos se revezam no cartão, com legenda ──────────── */
+  $$(".roda-fotos").forEach((roda) => {
+    const fotos = $$("img", roda), legenda = $(".roda-legenda", roda);
+    if (fotos.length < 2) return;
+    let atual = 0, timer = 0;
+    const mostrar = (n) => {
+      fotos[atual].classList.toggle("ativa", false);
+      atual = n % fotos.length;
+      fotos[atual].classList.toggle("ativa", true);
+      const texto = fotos[atual].dataset.legenda || "";
+      if (texto) legenda.textContent = texto;
+      legenda.classList.toggle("visivel", !!texto);
+    };
+    new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(() => mostrar(atual + 1), 4200); }, { threshold: 0.3 }).observe(roda);
+  });
+
   /* ── Cartões com tilt 3D e brilho que segue o cursor ────────────────── */
   if (ponteiroFino && !reduzir) {
     $$(".tilt").forEach((c) => {
@@ -501,13 +517,24 @@
   const ioZona = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? zonasSemBotao.add(e.target) : zonasSemBotao.delete(e.target); atualizarWhats(); }), { threshold: 0.01 });
   $$("#final, .rodape, .contato-botoes, .hero").forEach((z) => ioZona.observe(z));
   const fecharWhats = () => { whatsMenu.hidden = true; whatsBotao.setAttribute("aria-expanded", "false"); };
+  // Gift Card flutuante (só aparece no celular): some na própria seção e quando cobriria outro link
+  const presenteFlu = $(".presente-flutuante");
+  let naSecaoPresente = false, presenteCobrindo = false;
+  const secPresente = $("#presente");
+  if (presenteFlu && secPresente) new IntersectionObserver(([e]) => { naSecaoPresente = e.isIntersecting; atualizarWhats(); }, { threshold: 0.05 }).observe(secPresente);
   // o botão se recolhe quando estaria em cima de outro link ou botão
   let cobrindo = false;
   const medirCobertura = () => {
     const r = whatsBotao.getBoundingClientRect();
     const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4], [r.left - 6, r.top + r.height / 2]];
     const achou = pts.some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !whats.contains(el) && el.closest("a, button, summary, input, iframe")));
-    if (achou !== cobrindo) { cobrindo = achou; atualizarWhats(); }
+    let cobrePresente = false;
+    if (presenteFlu && getComputedStyle(presenteFlu).display !== "none") {
+      const q = presenteFlu.getBoundingClientRect();
+      cobrePresente = [[q.left + q.width / 2, q.top + q.height / 2], [q.left + 4, q.top + 4], [q.right - 4, q.top + 4], [q.left + 4, q.bottom - 4], [q.right - 4, q.bottom - 4]]
+        .some(([x, y]) => document.elementsFromPoint(x, y).some((el) => !presenteFlu.contains(el) && el.closest("a, button, summary, input, iframe")));
+    }
+    if (achou !== cobrindo || cobrePresente !== presenteCobrindo) { cobrindo = achou; presenteCobrindo = cobrePresente; atualizarWhats(); }
   };
   let ultimaMedida = 0;
   addEventListener("scroll", () => { const t = performance.now(); if (t - ultimaMedida > 120) { ultimaMedida = t; requestAnimationFrame(medirCobertura); } }, { passive: true });
@@ -516,6 +543,7 @@
     const mostrar = zonasSemBotao.size === 0 && !cobrindo && !document.body.classList.contains("menu-aberto");
     whats.classList.toggle("visivel", mostrar);
     if (!mostrar) fecharWhats();
+    if (presenteFlu) presenteFlu.classList.toggle("visivel", zonasSemBotao.size === 0 && !naSecaoPresente && !presenteCobrindo && !document.body.classList.contains("menu-aberto"));
   };
   whatsBotao.addEventListener("click", (e) => { e.stopPropagation(); const abrir = whatsMenu.hidden; whatsMenu.hidden = !abrir; whatsBotao.setAttribute("aria-expanded", String(abrir)); if (abrir) whatsMenu.querySelector("a").focus({ preventScroll: true }); });
   document.addEventListener("click", (e) => { if (!whats.contains(e.target)) fecharWhats(); });

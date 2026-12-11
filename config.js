@@ -13,6 +13,8 @@ window.CONFIG = {
       empresas: "Olá! Vim pelo site do Àgò e quero levar o spa para um evento da minha empresa.",
       cursos: "Olá! Vim pelo site do Àgò e quero saber das próximas turmas dos cursos.",
       vivencias: "Olá! Vim pelo site do Àgò e quero saber das próximas vivências de yoga e cerimônias Nixi Pae.",
+      giftcard: "Olá! Vim pelo site do Àgò e quero presentear alguém com um Gift Card.",
+      campanhas: "Olá! Vim pelo site do Àgò e quero saber das Campanhas Àgò para presentear em grupo.",
       ritual: "Olá! Vim pelo site do Àgò e quero agendar: {ritual}.", // {ritual} vira o nome do ritual
     },
   },

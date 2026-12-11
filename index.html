@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/open-sauce-one-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)">
   <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)">
-  <link rel="stylesheet" href="estilo.css?v=20261208-2">
+  <link rel="stylesheet" href="estilo.css?v=20261211-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,6 +89,9 @@
     <button class="icone-botao som" type="button" aria-pressed="false" aria-label="Ligar som ambiente">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
     </button>
+    <a class="botao-presente" href="#presente" aria-label="Gift Card e Campanhas Àgò">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-presente"/></svg><span>Gift Card</span>
+    </a>
     <a class="icone-botao" href="https://www.instagram.com/ago.spa/" target="_blank" rel="noopener" aria-label="Instagram do Àgò">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg>
     </a>
@@ -102,6 +105,7 @@
 <nav class="menu-movel" id="menu-movel" aria-label="Menu" hidden>
   <a href="#massagens">Massagens</a>
   <a href="#day-spa">Day Spa</a>
+  <a href="#presente">Gift Card</a>
   <a href="#ayurveda">Ayurveda</a>
   <a href="#espaco">O espaço</a>
   <a href="#corporativo">Corporativo</a>
@@ -412,6 +416,10 @@
         <div class="mascara"><img class="arte" src="assets/img/banho-vela.webp" alt="Mãos segurando uma vela acesa diante da banheira de imersão" width="1600" height="1066" loading="lazy"></div>
         <figcaption>Banho de imersão à luz de vela</figcaption>
       </figure>
+      <figure class="df df--detalhe midia midia--arco revelar-pai" data-parallax="-0.02">
+        <div class="mascara"><img class="arte" src="assets/img/detalhes-sais.webp" alt="Sal grosso, alecrim seco, óleos essenciais e flores preparados sobre a mesa" width="1000" height="1334" loading="lazy" style="object-position: 40% 50%"></div>
+        <figcaption>Detalhes que encantam</figcaption>
+      </figure>
       <figure class="df midia midia--gota revelar-pai" data-parallax="0.02">
         <div class="mascara"><img class="arte" src="assets/img/escalda-grupo-v.webp" alt="Duas terapeutas fazendo escalda-pés em duas clientes, lado a lado nas poltronas" width="1066" height="1600" loading="lazy"></div>
         <figcaption>Para viver junto</figcaption>
@@ -421,7 +429,12 @@
     <h3 class="rituais-subtitulo">Também no Àgò</h3>
     <div class="cartoes">
       <article class="cartao tilt">
-        <div class="cartao-foto mascara-arco"><img class="arte" src="assets/img/spa-encontro.webp" alt="Cinco amigas de roupão branco sorrindo à mesa do café, sob um quiosque de palha" width="900" height="1200" loading="lazy" style="object-position: 50% 40%"></div>
+        <div class="cartao-foto mascara-arco roda-fotos" role="group" aria-label="Fotos do SPA Encontro">
+          <img class="arte ativa" src="assets/img/spa-encontro.webp" alt="Cinco amigas de roupão branco sorrindo à mesa do café, sob um quiosque de palha" width="900" height="1200" loading="lazy" style="object-position: 50% 40%">
+          <img class="arte" src="assets/img/spa-encontro-mesa.webp" alt="Mesa posta sob o quiosque de palha, com pratos, taças e plantas, ao lado de um filtro dos sonhos" width="900" height="1200" loading="lazy" style="object-position: 70% 60%" data-legenda="Day e refeições saudáveis">
+          <img class="arte" src="assets/img/spa-encontro-equipe.webp" alt="A equipe do Àgò e clientes de roupão branco, sorrindo juntas no jardim" width="900" height="1200" loading="lazy" style="object-position: 50% 45%" data-legenda="Acolhimento e maestria nos atendimentos coletivos">
+          <span class="roda-legenda" aria-hidden="true"></span>
+        </div>
         <h4>SPA Encontro</h4>
         <p>Personalizamos uma experiência de cuidados para você viver com as amigas e os amigos.</p>
         <a class="link-agendar" data-ritual="SPA Encontro" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero agendar</a>
@@ -450,6 +463,32 @@
         <p>O antigo jogo indiano de autoconhecimento, com tabuleiro, cartas e conversa. Uma pausa para olhar para dentro.</p>
         <a class="link-agendar" data-ritual="Maha Lilah" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero jogar</a>
       </article>
+    </div>
+  </section>
+
+  <!-- ═══ Gift Card e Campanhas Àgò ═══════════════════════════════════════ -->
+  <section id="presente" class="secao presente" data-tema="claro">
+    <div class="presente-grade">
+      <figure class="midia midia--arco presente-foto revelar-pai">
+        <div class="mascara"><img class="arte" src="assets/img/presente-voucher.webp" alt="Voucher do Àgò em papel creme sobre envelope roxo, com o nome de quem ganhou, uma mensagem de carinho e a validade" width="900" height="1012" loading="lazy" style="object-position: 50% 40%"></div>
+      </figure>
+      <div class="presente-texto revelar">
+        <span class="rotulo presente-selo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-presente"/></svg>Para presentear</span>
+        <h2 class="linhas">Gift Card e<br><em>Campanhas Àgò.</em></h2>
+        <p class="lead">Dê de presente uma pausa de cuidado.</p>
+        <div class="presente-opcoes">
+          <article class="presente-opcao">
+            <h3>Gift Card</h3>
+            <p>Um voucher com o nome de quem vai receber, o ritual escolhido e a sua mensagem.</p>
+            <a class="botao" data-wa="giftcard" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero um Gift Card</a>
+          </article>
+          <article class="presente-opcao">
+            <h3>Campanhas Àgò</h3>
+            <p>Presentes em grupo para datas especiais: as famílias de uma turma, os colegas de uma equipe, as amigas que querem cuidar de alguém.</p>
+            <a class="botao botao--fantasma" data-wa="campanhas" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero saber das campanhas</a>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -709,6 +748,7 @@
         <figure class="fita-item f-oval" style="--ar: 1001 / 944"><img src="assets/img/viv-cocar.webp" alt="Mulher de cocar de penas, de olhos fechados ao sol" width="1001" height="944" loading="lazy"></figure>
         <figure class="fita-item f-arco" style="--ar: 854 / 1280"><img src="assets/img/viv-rape.webp" alt="Homem concentrado num momento da cerimônia, à luz de vela" width="854" height="1280" loading="lazy"></figure>
         <figure class="fita-item f-pilula" style="--ar: 854 / 1280"><img src="assets/img/viv-copos.webp" alt="Copos de vidro com nomes, virados sobre uma tora de madeira, com plantas ao fundo" width="854" height="1280" loading="lazy"></figure>
+        <figure class="fita-item f-oval" style="--ar: 900 / 1200"><img src="assets/img/viv-caxixi.webp" alt="Dois caxixis de palha trançada e um chocalho de sementes sobre a madeira, com o jardim ao fundo" width="900" height="1200" loading="lazy"></figure>
         <figure class="fita-item f-gota" style="--ar: 854 / 1280"><img src="assets/img/viv-mao.webp" alt="Mão erguida sobre uma pessoa deitada, em luz quente" width="854" height="1280" loading="lazy"></figure>
         <figure class="fita-item f-circulo" style="--ar: 1"><img src="assets/img/viv-gato.webp" alt="Gato preto de olhos amarelos entre as plantas" width="1280" height="854" loading="lazy"></figure>
         <figure class="fita-item f-arco" style="--ar: 1050 / 1400"><img src="assets/img/viv-mata-samambaia.webp" alt="Broto de samambaia em primeiro plano, com a trilha e o riacho na mata ao fundo" width="1050" height="1400" loading="lazy"></figure>
@@ -767,21 +807,23 @@
 
     <div class="proposito painel">
       <h2 class="linhas">Nosso <em>propósito</em>.</h2>
+      <figure class="pf pf--arco pf--abre"><img src="assets/img/proposito-jabuticaba.webp" alt="Tronco de jabuticabeira carregado de jabuticabas, visto de baixo" width="1046" height="1350" loading="lazy"></figure>
       <p class="lead">Em yorùbá, <i>àgò</i> é o pedido de licença para entrar num espaço. Um gesto de respeito com o lugar, com quem chega e com o tempo de cada corpo.</p>
       <p>No Àgò esse respeito vira cuidado: salas em penumbra, cheiro bom no ar, madeira e plantas, e o toque atento da terapeuta Michele Carneiro, que une massagem, ayurveda e yoga.</p>
       <p>A esfera da nossa marca é uma jabuticaba, fruto sagrado e brasileiro que nasce direto do tronco, lembrando que o verdadeiro desenvolvimento vem de dentro. O arco acima dela é um portal aberto: a passagem para esse cuidado.</p>
-      <div class="proposito-fotos">
-        <figure class="pf pf--arco"><img src="assets/img/proposito-jabuticaba.webp" alt="Tronco de jabuticabeira carregado de jabuticabas, visto de baixo" width="1046" height="1350" loading="lazy"></figure>
-        <figure class="pf pf--circulo"><img src="assets/img/proposito-flor.webp" alt="Flor branca da jabuticabeira, de perto, sobre fundo escuro" width="1080" height="1350" loading="lazy" style="object-position: 85% 30%"></figure>
+      <div class="proposito-fim">
+        <figure class="pf pf--arco"><img src="assets/img/proposito-escalda.webp" alt="Terapeuta do Àgò massageando o pé de uma cliente, com outras clientes de roupão no escalda-pés ao fundo" width="1000" height="1292" loading="lazy" style="object-position: 50% 30%"></figure>
+        <div class="proposito-fim-texto">
+          <blockquote class="citacao-curta">
+            <p>“Cuidar é o primeiro ato de amor, segundo o Ayurveda.”</p>
+          </blockquote>
+          <ul class="principios">
+            <li><span>i</span>Receber sem pressa.</li>
+            <li><span>ii</span>Tocar com presença.</li>
+            <li><span>iii</span>Devolver você à rua mais leve.</li>
+          </ul>
+        </div>
       </div>
-      <blockquote class="citacao-curta">
-        <p>“Cuidar é o primeiro ato de amor, segundo o Ayurveda.”</p>
-      </blockquote>
-      <ul class="principios">
-        <li><span>i</span>Receber sem pressa.</li>
-        <li><span>ii</span>Tocar com presença.</li>
-        <li><span>iii</span>Devolver você à rua mais leve.</li>
-      </ul>
     </div>
   </section>
 
@@ -885,11 +927,17 @@
   </div>
 </footer>
 
+<!-- Gift Card flutuante (só no celular, onde o cabeçalho não tem espaço) -->
+<a class="presente-flutuante" href="#presente" aria-label="Gift Card e Campanhas Àgò">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-presente"/></svg><span>Gift Card</span>
+</a>
+
 <!-- WhatsApp flutuante com menu -->
 <div class="whats">
   <div class="whats-menu" id="whats-menu" hidden>
     <a data-wa="agendar" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero agendar um horário</a>
     <a data-wa="valores" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero saber os valores</a>
+    <a data-wa="giftcard" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Quero um Gift Card</a>
     <a data-wa="empresas" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Àgò para empresas</a>
     <a data-wa="cursos" href="https://wa.me/5531998000434" target="_blank" rel="noopener">Cursos e próximas turmas</a>
   </div>
@@ -915,17 +963,18 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <g id="ig" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></g>
+    <g id="ic-presente" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8.5v12M12 8.5C10.6 5.2 7 4.6 7 7c0 1.2 1.6 1.5 5 1.5ZM12 8.5c1.4-3.3 5-3.9 5-1.5 0 1.2-1.6 1.5-5 1.5Z"/></g>
   </defs>
 </svg>
 
-<script src="config.js?v=20261208-2"></script>
+<script src="config.js?v=20261211-1"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<script src="app.js?v=20261208-2" defer></script>
-<script type="module" src="hero3d.js?v=20261208-2"></script>
+<script src="app.js?v=20261211-1" defer></script>
+<script type="module" src="hero3d.js?v=20261211-1"></script>
 </body>
 </html>

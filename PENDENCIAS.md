@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 08/12/2026 10:05 pela sessão de ago-spa.
+> Atualizado em 11/12/2026 18:40 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -26,6 +26,11 @@
 - [x] Day Spa: cartão SPA Encontro em "Também no Àgò" (08/12/2026)
 - [x] Nova seção 07 Vivências (yoga e cerimônias Nixi Pae): 17 fotos, condutores com foto e bio, item no menu (08/12/2026)
 - [x] Nosso propósito: fotos da jabuticabeira e da flor (08/12/2026)
+- [x] Gift Card e Campanhas Àgò: seção nova com a foto do voucher, botão com ícone no topo (no celular, botão flutuante) e opção nos menus (11/12/2026)
+- [x] SPA Encontro: fotos da mesa (Day e refeições saudáveis) e da equipe (Acolhimento e maestria nos atendimentos coletivos) se revezando no cartão (11/12/2026)
+- [x] Day Spa: foto "Detalhes que encantam" depois da vela, fechando o espaço vazio (11/12/2026)
+- [x] Vivências: foto dos caxixis na faixa (11/12/2026)
+- [x] Nosso propósito: jabuticabeira no início do texto, foto do cuidado nos pés no fim, flor retirada (11/12/2026)
 
 ## Em andamento
 
@@ -46,3 +51,5 @@
 - Enviar foto e bio de Adana Kambeba (condutora) e confirmar se Pajé Gildo Bane entra como condutor
 - Confirmar o fim do texto do SPA Encontro (a mensagem chegou cortada)
 - Informar a duração de Abhyanga com Shirodhara, Abhyanga e Reflexologia podal (Massagens)
+- Aprovar os textos da seção Gift Card e Campanhas Àgò
+- Confirmar onde vai a foto "Acolhimento e maestria nos atendimentos coletivos" (entrou no SPA Encontro)
