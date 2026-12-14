@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 11/12/2026 18:40 pela sessão de ago-spa.
+> Atualizado em 14/12/2026 13:50 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -31,12 +31,13 @@
 - [x] Day Spa: foto "Detalhes que encantam" depois da vela, fechando o espaço vazio (11/12/2026)
 - [x] Vivências: foto dos caxixis na faixa (11/12/2026)
 - [x] Nosso propósito: jabuticabeira no início do texto, foto do cuidado nos pés no fim, flor retirada (11/12/2026)
+- [x] Campanhas Àgò: texto novo (presente individual ou em grupo para datas especiais) (14/12/2026)
+- [x] Ponto III: "Acolher e proporcionar a leveza" (14/12/2026)
 
 ## Em andamento
 
 ## Falta fazer
 - Apresentação "Um pedido de licença" no início do site
-- Ponto III: "Retornar mais leve"
 - Seção Imersões (Yoga e Cerimônias Nixi Pae)
 - Faixa de serviços da seção Cursos (com a lista dos cursos)
 - Ligar o domínio (agospabrasil.com e links.) e ajustar o SITE no links.html
