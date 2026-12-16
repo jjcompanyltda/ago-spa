@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 16/12/2026 11:20 pela sessão de ago-spa.
+> Atualizado em 16/12/2026 11:50 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -37,6 +37,9 @@
 - [x] O espaço: foto "Onde o ritual começa" retirada (16/12/2026)
 - [x] Logo nova tirada do manual (sem serrilhado), em bege nos fundos escuros, inclusive na abertura e no /links (16/12/2026)
 - [x] iPhone: títulos sem quebra palavra por palavra, galeria O espaço mais leve, Day Spa sem vazio no painel e travessia com quadros em pé (1/3 da memória) (16/12/2026)
+- [x] Day Spa: cartão "Yoga, meditação e respiração no seu Day SPA" com foto nova (16/12/2026)
+- [x] Avaliações: foto do lembrete "Está em suas mãos" como fundo do lado direito (16/12/2026)
+- [x] Perguntas: foto das flores abaixo do botão do WhatsApp (16/12/2026)
 
 ## Em andamento
 

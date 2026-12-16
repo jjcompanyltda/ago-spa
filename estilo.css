@@ -935,8 +935,10 @@ i { font-style: normal; }
 }
 
 /* ═══ Manual de marca: logo oficial ════════════════════════════════════ */
-.marca-logo { --m: url("assets/logo-horizontal.png"); display: block; width: 146px; aspect-ratio: 1600 / 665; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.marca-logo { --m: url("assets/logo-horizontal.png"); display: block; width: 128px; aspect-ratio: 1600 / 665; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+@media (min-width: 1600px) { .marca-logo { width: 146px; } }
 @media (max-width: 520px) { .marca-logo { width: 112px; } }
+.menu a, .botao-presente { white-space: nowrap; }
 .hero-reserva { --m: url("assets/simbolo-oficial.png"); width: auto; aspect-ratio: 409 / 480; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; color: #FFFFFF; opacity: .2; }
 
 /* Abertura: o símbolo se desenha e dá lugar à logo vertical oficial */
@@ -1102,3 +1104,27 @@ i { font-style: normal; }
   background: rgb(73 50 90 / .82); color: #F3EEE8; font: 400 10.5px/1.35 var(--fonte-rotulo); letter-spacing: .08em; text-align: center; text-wrap: balance;
   opacity: 0; transition: opacity .6s; pointer-events: none; }
 .roda-legenda.visivel { opacity: 1; }
+
+/* Avaliações: a foto do lembrete "Está em suas mãos" como fundo do lado direito */
+.depo-painel { position: relative; isolation: isolate; }
+.depo-fundo { position: absolute; top: 0; right: 0; bottom: 0; width: 44%; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+.depo-fundo img { width: 100%; height: 100%; object-fit: cover; object-position: 18% 58%; }
+.depo-painel:has(.depo-fundo)::before { display: none; }
+.depo-painel:has(.depo-fundo) .depo-topo,
+.depo-painel:has(.depo-fundo) .depo-trilho,
+.depo-painel:has(.depo-fundo) .depo-controles { max-width: 60%; }
+@media (max-width: 760px) {
+  .depo-fundo { position: relative; inset: auto; width: auto; height: 240px; margin: calc(-1 * clamp(30px, 5vw, 80px)) calc(-1 * clamp(30px, 5vw, 80px)) 24px; z-index: 0;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .depo-fundo img { object-position: 30% 55%; }
+  .depo-painel:has(.depo-fundo) .depo-topo,
+  .depo-painel:has(.depo-fundo) .depo-trilho,
+  .depo-painel:has(.depo-fundo) .depo-controles { max-width: none; }
+}
+
+/* Perguntas: foto das flores no cabeçalho */
+.faq-foto { --av: 40%; margin: 34px 0 0; width: min(100%, 300px); aspect-ratio: 3 / 4; box-shadow: 0 30px 70px -36px rgb(73 50 90 / .5); }
+.faq-foto img { object-position: 50% 30%; }
+.grade--faq .faq-cabecalho { position: static; }
+@media (max-width: 900px) { .faq-foto { width: min(72%, 300px); margin: 30px auto 0; } }
