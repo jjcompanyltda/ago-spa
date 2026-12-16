@@ -156,61 +156,44 @@
     novos.forEach((v, i) => { if (v !== null) paralaxe[i].style.translate = v; });
   };
 
-  /* ── A travessia: rolagem que toca o vídeo ──────────────────────────── */
+  /* ── A travessia: a foto da sala, com aproximação suave pela rolagem ── */
   const cine = $(".cine");
   const canvas = cine && $(".cine-canvas", cine);
   let atualizarCine = () => {};
-  if (cine && canvas && C.frames?.total) {
+  if (cine && canvas && C.travessia?.foto) {
     const ctx = canvas.getContext("2d");
-    const total = C.frames.total;
-    // celular em pé usa os quadros já recortados em pé; deitado ou computador usa os horizontais
-    const quadrosEmPe = celular() && innerHeight > innerWidth;
-    const padrao = quadrosEmPe ? C.frames.mobile : C.frames.desktop;
-    const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
-    const quadros = new Array(total);
+    const [fx, fy] = C.travessia.foco || [0.5, 0.5];
+    const zoom = reduzir ? 0 : (C.travessia.zoom ?? 0.2);
     const momentos = $$(".momento", cine);
     const porta = $(".porta", cine);
     const barra = $(".cine-progresso", cine);
     let atual = 0, desenhado = -1, ativoCine = false;
 
-    const carregar = (i) => {
-      if (quadros[i]) return quadros[i];
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = () => { if (desenhado === -1 || Math.abs(Math.round(atual) - i) < 2) desenhar(Math.round(atual), true); };
-      img.src = src(i);
-      return (quadros[i] = img);
-    };
-    carregar(0);
-    // carrega em passadas (1 a cada 8, depois 4, 2, 1) para cobrir o filme todo cedo
-    const fila = [];
-    for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
-    let k = 0;
-    const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 50); };
-    const iniciarCarga = () => { if (k === 0) lote(); };
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) iniciarCarga(); }, { rootMargin: "150% 0px" }).observe(cine);
+    // uma foto só (antes eram 150 quadros de vídeo, pesados demais para a memória do celular)
+    const foto = new Image();
+    foto.decoding = "async";
+    foto.onload = () => desenhar(true);
+    new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { foto.src = C.travessia.foto; obs.disconnect(); } }, { rootMargin: "150% 0px" }).observe(cine);
 
-    const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
-    const maisProximo = (i) => { for (let d = 0; d < total; d++) { if (pronto(i - d)) return i - d; if (pronto(i + d)) return i + d; } return -1; };
-    function desenhar(i, forcar) {
-      const j = maisProximo(i);
-      if (j < 0 || (j === desenhado && !forcar)) return;
-      const img = quadros[j], cw = canvas.width, ch = canvas.height;
-      const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-      const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-      // os quadros em pé já vêm recortados com a maca no lugar
-      const desloc = 0;
-      ctx.drawImage(img, (cw - w) / 2 + desloc, (ch - h) / 2, w, h);
-      desenhado = j;
+    function desenhar(forcar) {
+      if (!foto.complete || !foto.naturalWidth) return;
+      const chave = Math.round(atual * 2000);
+      if (chave === desenhado && !forcar) return;
+      const cw = canvas.width, ch = canvas.height;
+      const escala = Math.max(cw / foto.naturalWidth, ch / foto.naturalHeight) * (1 + zoom * atual);
+      const w = foto.naturalWidth * escala, h = foto.naturalHeight * escala;
+      // como object-fit: cover com object-position no ponto de foco: a aproximação vai em direção a ele
+      ctx.drawImage(foto, (cw - w) * fx, (ch - h) * fy, w, h);
+      desenhado = chave;
     }
     const ajustar = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
-      if (w === canvas.width && h === canvas.height) return; // mudar o tamanho apaga o quadro: só quando precisa
+      if (w === canvas.width && h === canvas.height) return; // mudar o tamanho apaga a foto: só quando precisa
       canvas.width = w; canvas.height = h;
-      desenhado = -1; desenhar(Math.round(atual), true);
+      desenhar(true);
     };
-    // percurso medido com o palco (100svh, fixo): a barra do navegador não faz o filme pular
+    // percurso medido com o palco (100svh, fixo): a barra do navegador não faz a cena pular
     const palcoCine = $(".cine-palco", cine);
     let percurso = 1;
     const medirCine = () => { percurso = (cine.offsetHeight - (palcoCine?.offsetHeight || innerHeight)) || 1; };
@@ -228,14 +211,14 @@
       porta.style.visibility = abre >= 1 ? "hidden" : "visible";
       barra.style.setProperty("--p", p.toFixed(4));
     };
-    // devolve true enquanto o filme ainda está alcançando a rolagem
+    // devolve true enquanto a cena ainda está alcançando a rolagem
     atualizarCine = () => {
       if (!ativoCine) return false;
-      const alvo = progresso() * (total - 1);
+      const alvo = progresso();
       atual += (alvo - atual) * (reduzir ? 1 : 0.16);
-      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
-      desenhar(Math.round(atual));
-      aplicar(atual / (total - 1));
+      if (Math.abs(alvo - atual) < 0.0004) atual = alvo;
+      desenhar();
+      aplicar(atual);
       return atual !== alvo;
     };
     new IntersectionObserver(([e]) => { ativoCine = e.isIntersecting; if (ativoCine) acordar(); }, { rootMargin: "10% 0px" }).observe(cine);
@@ -243,7 +226,7 @@
     ajustar();
     aplicar(0);
 
-    /* poeira de luz âmbar por cima do vídeo */
+    /* poeira de luz âmbar por cima da foto */
     const poeira = $(".cine-poeira", cine);
     if (poeira && !reduzir) {
       const pc = poeira.getContext("2d");

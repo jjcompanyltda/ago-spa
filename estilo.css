@@ -1128,3 +1128,17 @@ i { font-style: normal; }
 .faq-foto img { object-position: 50% 30%; }
 .grade--faq .faq-cabecalho { position: static; }
 @media (max-width: 900px) { .faq-foto { width: min(72%, 300px); margin: 30px auto 0; } }
+
+/* Hero: chamada "Licença para pausar e sentir" acima do texto de apoio */
+.hero-chamada { display: block; margin-bottom: .6em; font: 700 12.5px/1.3 var(--fonte-rotulo); letter-spacing: .24em; text-transform: uppercase; color: #d7c5b1; }
+
+/* Rodapé sem endereço: só a logo e os contatos */
+.rodape-links { grid-column: 3; }
+@media (max-width: 760px) { .rodape-links { grid-column: auto; } }
+@media (max-width: 760px) {
+  /* texto de apoio mais longo: painel sobe um pouco e a letra diminui para os botões caberem na primeira tela */
+  .hero-conteudo { padding-top: 30svh; padding-bottom: 56px; }
+  .hero-painel h1 { margin-bottom: .26em; }
+  .hero-apoio { font-size: 15px; line-height: 1.55; margin-bottom: 22px; }
+  .hero-chamada { font-size: 11px; letter-spacing: .2em; }
+}

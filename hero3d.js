@@ -144,8 +144,8 @@ function iniciar() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const movel = w < 760;
-    simbolo.scale.setScalar(movel ? 0.5 : (w < 1100 ? 0.68 : 0.8));
-    simbolo.position.set(movel ? 0 : (w < 1100 ? 1.9 : 2.45), movel ? 0.95 : 0.05, 0);
+    simbolo.scale.setScalar(movel ? 0.44 : (w < 1100 ? 0.68 : 0.8));
+    simbolo.position.set(movel ? 0 : (w < 1100 ? 1.9 : 2.45), movel ? 1.3 : 0.05, 0); // no celular sobe para ficar acima do texto
   };
   layout();
   addEventListener("resize", layout);

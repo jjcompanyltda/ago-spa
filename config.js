@@ -22,11 +22,11 @@ window.CONFIG = {
   instagram: "https://www.instagram.com/ago.spa/",
 
 
-  // Abertura "a travessia": frames do vídeo fatiado (valores impressos pelo fatiar_frames.sh)
-  frames: {
-    total: 150,
-    desktop: "assets/frames/desktop/f_{n}.webp",
-    mobile: "assets/frames/celular/f_{n}.webp", // quadros em pé (540×960), leves para a memória do iPhone
+  // Abertura "a travessia": uma foto só da sala (leve para o celular), com aproximação suave pela rolagem
+  travessia: {
+    foto: "assets/img/sala-massagem-lilas.webp",
+    foco: [0.3, 0.55], // ponto da foto que fica na tela e para onde a câmera se aproxima (x, y de 0 a 1)
+    zoom: 0.2,         // quanto aproxima até o fim da travessia
   },
 
   intro: {

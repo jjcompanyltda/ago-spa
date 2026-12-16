@@ -16,7 +16,7 @@ Site cinematográfico estático (HTML, CSS e JS, sem build) do **Àgò spa & bem
 |---|---|
 | Intro "com licença" | O símbolo se desenha em traço, a esfera cai e assenta, "Àgò" aparece letra por letra e a página abre em íris. Aparece uma vez por sessão (`CONFIG.intro`). |
 | Hero 3D | `hero3d.js` (Three.js 0.160.0 via CDN): esfera berinjela pendurada por um fio balançando como pêndulo, anel e pétalas girando, chama âmbar que ilumina a esfera, fumaça e poeira de luz. O mouse inclina o pêndulo. A animação pausa fora da tela, respeita `prefers-reduced-motion` e mostra o símbolo em SVG se não houver WebGL. |
-| A travessia | 150 frames (`assets/frames/`) tocados pela rolagem, com uma porta de madeira que se abre e 3 momentos de texto. |
+| A travessia | Foto da sala (`assets/img/sala-massagem-lilas.webp`) com aproximação suave pela rolagem, poeira de luz, uma porta de madeira que se abre e 3 momentos de texto. |
 | Massagens | Título editorial gigante com fotos soltas em paralaxe e o cardápio; ao passar o mouse num ritual, a foto ao lado troca. Cada linha abre o WhatsApp já citando o ritual. |
 | Day Spa | Os 6 circuitos (Pérola, Jaspe, Turmalina, Diamante, Topázio Imperial, Rubi), fotos do ritual e os cartões "Também no Àgò". Cada pedra vira uma esfera na sua cor dentro do anel. |
 | Ayurveda | Mesmo formato editorial de Massagens, com os rituais ayurvédicos. |
@@ -56,7 +56,7 @@ app.js          intro, travessia, galeria, visita, carrossel, respiração, som,
 hero3d.js       cena 3D do hero
 config.js       configurações editáveis
 assets/         logo-horizontal.png, logo-vertical.png (tiradas do manual em PDF), simbolo-oficial.png: logo oficial, usada como máscara
-                para herdar a cor; fonts/ (Open Sauce One, OFL); og.jpg; img/ (fotos e ilustrações); video/; frames/
+                para herdar a cor; fonts/ (Open Sauce One, OFL); og.jpg; img/ (fotos e ilustrações); video/
 ```
 
 Fotos e vídeos são do próprio espaço. A abertura "a travessia" foi gerada a partir de uma foto real da sala de massagem (Nano Banana 2.1 + Veo 3.1 Lite, via OpenRouter).
