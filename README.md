@@ -55,7 +55,7 @@ estilo.css      tokens de cor/tipo, temas (noite, claro, berinjela) e componente
 app.js          intro, travessia, galeria, visita, carrossel, respiração, som, WhatsApp
 hero3d.js       cena 3D do hero
 config.js       configurações editáveis
-assets/         logo-oficial.png (horizontal), logo-vertical-oficial.png, simbolo-oficial.png: logo oficial, usada como máscara
+assets/         logo-horizontal.png, logo-vertical.png (tiradas do manual em PDF), simbolo-oficial.png: logo oficial, usada como máscara
                 para herdar a cor; fonts/ (Open Sauce One, OFL); og.jpg; img/ (fotos e ilustrações); video/; frames/
 ```
 

@@ -101,7 +101,6 @@
       if (f.br) { el.appendChild(document.createElement("br")); spans.push(null); return; }
       if (f.esp) el.appendChild(document.createTextNode(" "));
       const s = document.createElement("span");
-      s.style.display = "inline-block";
       s.dataset.esp = f.esp ? "1" : "";
       if (f.tag) { const e = document.createElement(f.tag); e.textContent = f.t; s.appendChild(e); } else s.textContent = f.t;
       el.appendChild(s); spans.push(s);
@@ -109,7 +108,7 @@
     const linhas = []; let topoAtual = null;
     spans.forEach((s) => {
       if (!s) { topoAtual = null; return; }
-      const t = s.offsetTop;
+      const t = s.getBoundingClientRect().top;
       if (topoAtual === null || Math.abs(t - topoAtual) > 6) { linhas.push([]); topoAtual = t; }
       linhas[linhas.length - 1].push(s);
     });
@@ -117,7 +116,7 @@
     linhas.forEach((ws, i) => {
       const l = document.createElement("span"); l.className = "l";
       const dentro = document.createElement("span"); dentro.style.setProperty("--i", i);
-      ws.forEach((w, k) => { if (k && w.dataset.esp) dentro.appendChild(document.createTextNode(" ")); w.style.display = ""; dentro.appendChild(w); });
+      ws.forEach((w, k) => { if (k && w.dataset.esp) dentro.appendChild(document.createTextNode(" ")); dentro.appendChild(w); });
       l.appendChild(dentro); el.appendChild(l);
     });
     el.classList.add("pronto");
@@ -132,11 +131,14 @@
     titulos.forEach((t) => ioRevelar.observe(t));
   });
   let larguraAntes = innerWidth;
+  const refazerTitulos = () => titulos.forEach((t) => { const estava = t.classList.contains("in"); if (!reduzir) dividir(t); if (estava) t.classList.add("in"); });
   addEventListener("resize", () => {
     if (Math.abs(innerWidth - larguraAntes) < 40) return;
     larguraAntes = innerWidth;
-    titulos.forEach((t) => { const estava = t.classList.contains("in"); if (!reduzir) dividir(t); if (estava) t.classList.add("in"); });
+    refazerTitulos();
   });
+  let fonteTimer = 0;
+  document.fonts?.addEventListener?.("loadingdone", () => { clearTimeout(fonteTimer); fonteTimer = setTimeout(refazerTitulos, 60); });
   // Máscaras com clip-path: observar o PAI (o IntersectionObserver não dispara no filho recortado)
   $$(".revelar-pai, .revelar").forEach((el) => ioRevelar.observe(el));
 
@@ -161,7 +163,9 @@
   if (cine && canvas && C.frames?.total) {
     const ctx = canvas.getContext("2d");
     const total = C.frames.total;
-    const padrao = celular() ? C.frames.mobile : C.frames.desktop;
+    // celular em pé usa os quadros já recortados em pé; deitado ou computador usa os horizontais
+    const quadrosEmPe = celular() && innerHeight > innerWidth;
+    const padrao = quadrosEmPe ? C.frames.mobile : C.frames.desktop;
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
     const momentos = $$(".momento", cine);
@@ -194,8 +198,8 @@
       const img = quadros[j], cw = canvas.width, ch = canvas.height;
       const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
-      // no celular o assunto (a maca) fica um pouco à esquerda do centro
-      const desloc = celular() ? (w - cw) * 0.06 : 0;
+      // os quadros em pé já vêm recortados com a maca no lugar
+      const desloc = 0;
       ctx.drawImage(img, (cw - w) / 2 + desloc, (ch - h) / 2, w, h);
       desenhado = j;
     }
@@ -349,12 +353,14 @@
     const p = limitar(-r.top / ((galeria.offsetHeight - alturaPalco) || 1));
     const x = -p * curso;
     trilho.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-    if (!reduzir) figuras.forEach((fig, i) => {
+    if (!reduzir && ponteiroFino) figuras.forEach((fig, i) => {
       const d = Math.abs(centros[i] + x - innerWidth / 2) / innerWidth;
       fig.style.setProperty("--gb", (1 - limitar(d * 1.3) * 0.32).toFixed(3));
       fig.style.setProperty("--gs", (1 - limitar(d * 1.3) * 0.25).toFixed(3));
     });
   };
+  // as fotos da galeria ficam fora da tela (de lado) e o Safari demorava a carregá-las: pedimos todas quando a seção se aproxima
+  if (galeria) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $$("img", trilho).forEach((img) => (img.loading = "eager")); o.disconnect(); } }, { rootMargin: "200% 0px" }).observe(galeria);
   medirGaleria();
   aoMudarLargura(medirGaleria);
   addEventListener("load", medirGaleria);

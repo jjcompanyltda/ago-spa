@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 14/12/2026 14:00 pela sessão de ago-spa.
+> Atualizado em 16/12/2026 11:20 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -34,6 +34,9 @@
 - [x] Campanhas Àgò: texto novo (presente individual ou em grupo para datas especiais) (14/12/2026)
 - [x] Ponto III: "Acolher e proporcionar a leveza" (14/12/2026)
 - [x] Campanhas Àgò: mensagem nova no botão do WhatsApp (14/12/2026)
+- [x] O espaço: foto "Onde o ritual começa" retirada (16/12/2026)
+- [x] Logo nova tirada do manual (sem serrilhado), em bege nos fundos escuros, inclusive na abertura e no /links (16/12/2026)
+- [x] iPhone: títulos sem quebra palavra por palavra, galeria O espaço mais leve, Day Spa sem vazio no painel e travessia com quadros em pé (1/3 da memória) (16/12/2026)
 
 ## Em andamento
 
@@ -41,10 +44,10 @@
 - Apresentação "Um pedido de licença" no início do site
 - Seção Imersões (Yoga e Cerimônias Nixi Pae)
 - Faixa de serviços da seção Cursos (com a lista dos cursos)
-- Ligar o domínio (agospabrasil.com e links.) e ajustar o SITE no links.html
+- Conferir o domínio agospabrasil.com (já abre) e ajustar o SITE no links.html
 
 ## Com o João
-- Testar o site no iPhone depois de subir (Cmd+Shift+R / recarregar)
+- Testar o site no iPhone da cliente depois de subir (fechar a aba e abrir de novo) e avisar se ainda aparecer a tela vazia depois do Day Spa
 - Enviar as fotos da seção Imersões
 - Enviar a lista de cursos para a faixa
 - Decidir se o cartão Maha Lilah continua no Day Spa (já está também no menu de Ayurveda)

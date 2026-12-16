@@ -26,7 +26,7 @@ window.CONFIG = {
   frames: {
     total: 150,
     desktop: "assets/frames/desktop/f_{n}.webp",
-    mobile: "assets/frames/mobile/f_{n}.webp",
+    mobile: "assets/frames/celular/f_{n}.webp", // quadros em pé (540×960), leves para a memória do iPhone
   },
 
   intro: {
