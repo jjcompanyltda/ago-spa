@@ -378,7 +378,10 @@
       const a = $("a", li);
       if (!foto || !a) return;
       const mini = document.createElement("img");
-      mini.className = "lr-mini"; mini.src = foto.getAttribute("src"); mini.alt = ""; mini.loading = "lazy";
+      mini.className = "lr-mini"; mini.alt = ""; mini.loading = "lazy"; mini.decoding = "async";
+      // miniatura usa a versão pequena da foto (menos memória no celular)
+      if (foto.srcset) { mini.sizes = "64px"; mini.srcset = foto.getAttribute("srcset"); }
+      mini.src = foto.getAttribute("src");
       if (foto.style.objectPosition) mini.style.objectPosition = foto.style.objectPosition;
       a.prepend(mini);
     });

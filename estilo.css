@@ -1142,3 +1142,23 @@ i { font-style: normal; }
   .hero-apoio { font-size: 15px; line-height: 1.55; margin-bottom: 22px; }
   .hero-chamada { font-size: 11px; letter-spacing: .2em; }
 }
+
+/* ═══ Celular: menos camadas animadas o tempo todo ═══════════════════
+   O iPhone tem pouca memória de vídeo por aba; quando falta, ele deixa de desenhar
+   pedaços da página (tela roxa borrada). Os efeitos contínuos abaixo ficam parados no toque. */
+@media (hover: none), (pointer: coarse) {
+  body::after { display: none; }                         /* grão de filme em tela cheia */
+  .ilustra { animation: none; }                          /* ramos balançando */
+  .gema-orbe { animation: none; box-shadow: inset -20px -26px 50px rgb(0 0 0 / .32), inset 10px 12px 30px rgb(255 255 255 / .16); }
+  .gema-orbe::before { animation: none; mix-blend-mode: normal; opacity: .18; }
+}
+
+/* ═══ Safari do iPhone (iOS 15/16): fotos gigantes ═══════════════════
+   Numa caixa com proporção fixa (aspect-ratio) dentro de lista flex, o Safari antigo
+   usava o tamanho real da foto (1000px ou mais) como tamanho mínimo da caixa: o cartão
+   ficava enorme e o círculo do escalda-pés cobria a tela de roxo. Com a foto solta
+   (absoluta), quem manda no tamanho é só a caixa. */
+.mascara, .cartao-foto, .fita-item, .condutor-foto, .pf, .faq-foto { position: relative; min-width: 0; min-height: 0; }
+.mascara > img, .mascara > video, .cartao-foto > img, .fita-item > img, .condutor-foto > img, .pf > img, .faq-foto > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover;
+}

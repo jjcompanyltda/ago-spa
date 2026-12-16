@@ -1,6 +1,6 @@
 # Pendências · Àgò Spa & Bem Viver
 
-> Atualizado em 16/12/2026 16:45 pela sessão de ago-spa.
+> Atualizado em 16/12/2026 16:55 pela sessão de ago-spa.
 
 ## Feito
 - [x] Site no manual de marca, sem preços (negociação pelo WhatsApp) (30/11/2026)
@@ -46,6 +46,7 @@
 - [x] Travessia: "Guiamos seu pensamento com calma até o corpo soltar e o cuidado florescer" e "Deite. O mundo pode esperar. Esse instante é seu." (16/12/2026)
 - [x] Contato: título "Venha e permita-se relaxar" (16/12/2026)
 - [x] Rodapé sem endereço, só a logo e os contatos (16/12/2026)
+- [x] iPhone: cartões "Também no Àgò" sem foto gigante (círculo roxo do escalda-pés), fotos menores no celular (1/4 da memória) e efeitos contínuos parados no toque (16/12/2026)
 
 ## Em andamento
 
