@@ -279,7 +279,7 @@
     paineis.forEach((p) => p.removeAttribute("hidden"));
     const desenharTempo = () => {
       const p = paineis.find((x) => x.dataset.gema === atualGema);
-      const pct = visto ? Math.min(100, (+p.dataset.minutos / 420) * 100) : 0;
+      const pct = visto ? Math.min(100, (+p.dataset.minutos / 360) * 100) : 0;
       tempo.style.strokeDasharray = `${pct.toFixed(2)} 100`;
     };
     const escolher = (gema, focar, rolarAba = true) => {
